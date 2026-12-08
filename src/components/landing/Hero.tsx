@@ -64,17 +64,17 @@ export function Hero() {
             <span className="block overflow-hidden pb-1">
               <motion.span
                 className="block"
-                initial={{ y: "110%" }}
+                initial={{ y: "145%" }}
                 animate={{ y: 0 }}
                 transition={{ ...lineTransition, delay: 0.2 }}
               >
                 {hero.titleLineOne}
               </motion.span>
             </span>
-            <span className="block overflow-hidden pb-1">
+            <span className="block overflow-hidden pb-1 pt-[0.18em] -mt-[0.18em]">
               <motion.span
                 className="block text-primary"
-                initial={{ y: "110%" }}
+                initial={{ y: "145%" }}
                 animate={{ y: 0 }}
                 transition={{ ...lineTransition, delay: 0.3 }}
               >
@@ -84,7 +84,7 @@ export function Hero() {
             <span className="block overflow-hidden pb-1">
               <motion.span
                 className="block"
-                initial={{ y: "110%" }}
+                initial={{ y: "145%" }}
                 animate={{ y: 0 }}
                 transition={{ ...lineTransition, delay: 0.4 }}
               >
