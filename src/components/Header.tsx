@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
@@ -11,6 +11,9 @@ import { ContactLink } from "./ContactLink";
 export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const mobileNavRef = useRef<HTMLDivElement>(null);
+  const wasOpenRef = useRef(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -20,14 +23,66 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    if (!open) return;
+    if (!open) {
+      if (wasOpenRef.current) {
+        wasOpenRef.current = false;
+        menuButtonRef.current?.focus();
+      }
+      return;
+    }
+
+    wasOpenRef.current = true;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+
+    const getFocusableElements = () => {
+      const container = mobileNavRef.current;
+      if (!container) return [];
+      return Array.from(
+        container.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((el) => !el.hasAttribute("disabled") && el.tabIndex !== -1);
     };
+
+    const rafId = window.requestAnimationFrame(() => {
+      const focusables = getFocusableElements();
+      focusables[0]?.focus();
+    });
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const focusables = getFocusableElements();
+      if (focusables.length === 0) {
+        event.preventDefault();
+        return;
+      }
+
+      const first = focusables[0]!;
+      const last = focusables[focusables.length - 1]!;
+      const active = document.activeElement as HTMLElement | null;
+
+      if (event.shiftKey) {
+        if (!active || active === first || !mobileNavRef.current?.contains(active)) {
+          event.preventDefault();
+          last.focus();
+        }
+      } else if (!active || active === last || !mobileNavRef.current?.contains(active)) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      window.cancelAnimationFrame(rafId);
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
@@ -76,6 +131,7 @@ export function Header() {
         </div>
 
         <button
+          ref={menuButtonRef}
           type="button"
           className="inline-flex size-11 items-center justify-center border border-border text-foreground xl:hidden"
           aria-label={open ? "Fechar menu" : "Abrir menu"}
@@ -90,6 +146,7 @@ export function Header() {
       <AnimatePresence>
         {open && (
           <motion.div
+            ref={mobileNavRef}
             id="mobile-navigation"
             role="dialog"
             aria-modal="true"
@@ -118,7 +175,11 @@ export function Header() {
                 ))}
               </div>
               <div className="mt-auto pt-8">
-                <ContactLink source="mobile_menu" className="w-full" onBeforeTrack={() => setOpen(false)}>
+                <ContactLink
+                  source="mobile_menu"
+                  className="w-full max-w-full whitespace-normal px-5 text-center sm:whitespace-nowrap sm:px-7"
+                  onBeforeTrack={() => setOpen(false)}
+                >
                   QUERO COMEÇAR A TREINAR
                 </ContactLink>
                 <p className="technical-label mt-6 text-center text-muted-foreground">ITABIRA · MINAS GERAIS</p>

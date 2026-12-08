@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import { ArrowLeft, ArrowRight, Expand, X } from "lucide-react";
 
@@ -28,6 +28,23 @@ export function GallerySection() {
     });
   }
 
+  useEffect(() => {
+    if (selectedIndex === null) return;
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        move(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        move(1);
+      }
+    };
+
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selectedIndex]);
+
   return (
     <section id="galeria" aria-labelledby="gallery-title" className="section-pad bg-background">
       <div className="section-shell">
@@ -41,7 +58,7 @@ export function GallerySection() {
 
         <div className="mt-14 columns-1 gap-4 sm:columns-2 lg:columns-3">
           {galleryItems.map((item, index) => {
-            const hasStrongContrast = "strongContrast" in item && item.strongContrast;
+            const hasStrongContrast = Boolean("strongContrast" in item && item.strongContrast);
 
             return (
               <button
