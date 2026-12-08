@@ -19,6 +19,7 @@ const ratioClasses: Record<GalleryItem["ratio"], string> = {
 export function GallerySection() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
   const selected = selectedIndex === null ? null : galleryItems[selectedIndex];
+  const selectedStrongContrast = selected !== null && "strongContrast" in selected && selected.strongContrast;
 
   function move(direction: number) {
     setSelectedIndex((current) => {
@@ -39,35 +40,54 @@ export function GallerySection() {
         />
 
         <div className="mt-14 columns-1 gap-4 sm:columns-2 lg:columns-3">
-          {galleryItems.map((item, index) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setSelectedIndex(index)}
-              className="group relative mb-4 block w-full break-inside-avoid overflow-hidden border border-border text-left"
-              // aria-label={`Ampliar imagem temporária: ${item.title}`}
-            >
-              <TemporaryImage
-                src={item.image}
-                alt={item.alt}
-                loading="lazy"
-                width={item.ratio === "tall" ? "1152" : "1472"}
-                height={item.ratio === "tall" ? "1440" : "1104"}
-                wrapperClassName={cn(ratioClasses[item.ratio])}
-                className="transition-transform duration-700 pointer-fine:group-hover:scale-105"
-              />
-              <span className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-90" aria-hidden="true" />
-              <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 pb-12">
-                <span>
-                  <span className="technical-label block text-primary">{item.category}</span>
-                  <span className="mt-2 block font-display text-2xl uppercase text-foreground">{item.title}</span>
+          {galleryItems.map((item, index) => {
+            const hasStrongContrast = "strongContrast" in item && item.strongContrast;
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setSelectedIndex(index)}
+                className="group relative mb-4 block w-full break-inside-avoid overflow-hidden border border-border text-left"
+                // aria-label={`Ampliar imagem temporária: ${item.title}`}
+              >
+                <TemporaryImage
+                  src={item.image}
+                  alt={item.alt}
+                  loading="lazy"
+                  width={item.ratio === "tall" ? "1152" : "1472"}
+                  height={item.ratio === "tall" ? "1440" : "1104"}
+                  wrapperClassName={cn(ratioClasses[item.ratio])}
+                  className={cn(
+                    "transition-transform duration-700 pointer-fine:group-hover:scale-105",
+                    hasStrongContrast && "image-grade-strong",
+                  )}
+                />
+                {hasStrongContrast && (
+                  <>
+                    <span
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-transparent to-background/40"
+                      aria-hidden="true"
+                    />
+                    <span
+                      className="pointer-events-none absolute inset-0 shadow-[inset_0_0_96px_rgba(0,0,0,0.65)]"
+                      aria-hidden="true"
+                    />
+                  </>
+                )}
+                <span className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-90" aria-hidden="true" />
+                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 pb-12">
+                  <span>
+                    <span className="technical-label block text-primary">{item.category}</span>
+                    <span className="mt-2 block font-display text-2xl uppercase text-foreground">{item.title}</span>
+                  </span>
+                  <span className="flex size-10 shrink-0 items-center justify-center border border-foreground/30 bg-background/50 text-foreground backdrop-blur-sm transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
+                    <Expand className="size-4" aria-hidden="true" />
+                  </span>
                 </span>
-                <span className="flex size-10 shrink-0 items-center justify-center border border-foreground/30 bg-background/50 text-foreground backdrop-blur-sm transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-primary-foreground">
-                  <Expand className="size-4" aria-hidden="true" />
-                </span>
-              </span>
-            </button>
-          ))}
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -94,7 +114,10 @@ export function GallerySection() {
                   key={selected.id}
                   src={selected.image}
                   alt={selected.alt}
-                  className="lightbox-image-fade image-grade h-full max-h-[65svh] w-full object-contain"
+                  className={cn(
+                    "lightbox-image-fade image-grade h-full max-h-[65svh] w-full object-contain",
+                    selectedStrongContrast && "image-grade-strong",
+                  )}
                 />
               </div>
               <div className="flex items-center justify-between gap-4 px-2 pb-1 pt-4">

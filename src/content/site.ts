@@ -1,13 +1,14 @@
 import boxeImage from "@/assets/photos/modalities/boxe.webp";
 import heroImage from "@/assets/photos/hero/hero-combate.webp";
 import jiuJitsuImage from "@/assets/jiu-jitsu.webp";
-import kidsImage from "@/assets/kids-training.webp";
+import kidsImage from "@/assets/photos/inbox/3357871587356026348-01.jpg";
 import muayThaiImage from "@/assets/photos/modalities/muay-thai.webp";
 import professorImage from "@/assets/photos/professor/jefferson-liu.webp";
 import communityImage from "@/assets/photos/gallery/comunidade.webp";
 import conquistasImage from "@/assets/photos/gallery/conquistas.webp";
 import combateOneImage from "@/assets/photos/gallery/combate-01.webp";
 import combateTwoImage from "@/assets/photos/gallery/combate-02.webp";
+import kidsGalleryImage from "@/assets/photos/inbox/4040488717777177283-01.jpg";
 
 export const siteConfig = {
   name: "Meu Treino Diário",
@@ -203,6 +204,15 @@ export const galleryItems = [
     title: "Presença no cage",
     category: "COMBATE",
     ratio: "wide",
+  },
+  {
+    id: "infantil-01",
+    image: kidsGalleryImage,
+    alt: "Professor Jefferson Liu e crianças exibindo medalhas em campeonato de Jiu-Jitsu",
+    title: "Conquistas no infantil",
+    category: "INFANTIL",
+    ratio: "tall",
+    strongContrast: true,
   },
 ] as const;
 
