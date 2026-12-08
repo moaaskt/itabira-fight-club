@@ -1,7 +1,8 @@
 import boxeImage from "@/assets/photos/modalities/boxe.webp";
+import boxeCombateImage from "@/assets/photos/modalities/boxe-combate.webp";
 import heroImage from "@/assets/photos/hero/hero-combate.webp";
-import jiuJitsuImage from "@/assets/jiu-jitsu.webp";
-import kidsImage from "@/assets/photos/kids/turma-infantil.webp";
+import jiuJitsuImage from "@/assets/photos/modalities/jiu-jitsu-adulto.webp";
+import kidsImage from "@/assets/photos/kids/jiu-jitsu-kids.webp";
 import muayThaiImage from "@/assets/photos/modalities/muay-thai.webp";
 import professorImage from "@/assets/photos/professor/jefferson-liu.webp";
 import communityImage from "@/assets/photos/gallery/comunidade.webp";
@@ -34,6 +35,7 @@ export const siteConfig = {
 
 export const navigation = [
   { label: "Modalidades", href: "#modalidades" },
+  { label: "Horários", href: "#horarios" },
   { label: "Infantil", href: "#infantil" },
   { label: "Nossa história", href: "#historia" },
   { label: "Professor", href: "#professor" },
@@ -70,8 +72,8 @@ export const modalities = [
     description:
       "Técnica e raciocínio se encontram no tatame. O Jiu-Jitsu convida a compreender cada posição, respeitar o parceiro e construir evolução com consistência.",
     image: jiuJitsuImage,
-    alt: "Imagem ilustrativa temporária de praticantes adultos em uma posição técnica de Jiu-Jitsu",
-    position: "center",
+    alt: "Atleta Jefferson Liu com kimono azul e faixa marrom exibindo medalha no pódio de campeonato de Jiu-Jitsu",
+    position: "object-[50%_22%]",
   },
   {
     id: "boxe",
@@ -80,11 +82,69 @@ export const modalities = [
     kicker: "Precisão, defesa e movimento",
     description:
       "Base, coordenação e repetição com propósito. O Boxe trabalha golpes, deslocamentos e defesa em uma prática que desafia corpo e mente a cada round.",
-    image: boxeImage,
-    alt: "Atleta com luvas de Boxe em estúdio da Escola de Lutas Meu Treino Diário",
-    position: "top",
+    image: boxeCombateImage,
+    alt: "Combate de Boxe em ringue com troca de golpes entre atletas usando luvas vermelhas e azuis",
+    position: "object-[center_22%]",
   },
 ] as const;
+
+export type ScheduleSlot = {
+  time: string;
+  modality: string;
+};
+
+export type ScheduleDayGroup = {
+  id: string;
+  index: string;
+  days: string;
+  shortLabel: string;
+  slots: readonly ScheduleSlot[];
+};
+
+export const schedule = {
+  eyebrow: "HORÁRIOS DE TREINAMENTO · ITABIRA MG",
+  titleLineOne: "SEU TREINO.",
+  titleHighlight: "SEU HORÁRIO.",
+  titleLineThree: "SUA EVOLUÇÃO.",
+  description:
+    "Confira a grade oficial de aulas da Meu Treino Diário. Consulte a equipe para confirmar disponibilidade na turma desejada e agendar sua visita.",
+  summaryLabel: "GRADE SEMANAL OFICIAL · SEGUNDA A SÁBADO",
+  ctaLabel: "CONSULTAR TURMAS",
+  ctaMessage: "Olá! Quero consultar os horários e turmas da Meu Treino Diário.",
+  groups: [
+    {
+      id: "segunda-quarta",
+      index: "01",
+      days: "SEGUNDA E QUARTA",
+      shortLabel: "SEG · QUA",
+      slots: [
+        { time: "17:30", modality: "Jiu-Jitsu Adulto" },
+        { time: "18:30", modality: "Muay Thai Feminino" },
+        { time: "19:30", modality: "Boxe" },
+      ],
+    },
+    {
+      id: "terca-quinta",
+      index: "02",
+      days: "TERÇA E QUINTA",
+      shortLabel: "TER · QUI",
+      slots: [
+        { time: "07:00", modality: "Muay Thai Feminino" },
+        { time: "10:00", modality: "Jiu-Jitsu Adulto" },
+        { time: "18:00", modality: "Jiu-Jitsu Kids" },
+        { time: "19:00", modality: "Muay Thai Feminino" },
+        { time: "20:00", modality: "Muay Thai Masculino" },
+      ],
+    },
+    {
+      id: "sabado",
+      index: "03",
+      days: "SÁBADO",
+      shortLabel: "SÁB",
+      slots: [{ time: "08:00", modality: "Muay Thai Feminino" }],
+    },
+  ] as const satisfies readonly ScheduleDayGroup[],
+} as const;
 
 export const kids = {
   image: kidsImage,
