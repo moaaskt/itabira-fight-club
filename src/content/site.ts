@@ -120,8 +120,31 @@ export const professor = {
   name: "JEFFERSON LIU",
   role: "PROFESSOR · ESCOLA DE LUTAS MEU TREINO DIÁRIO",
   intro: "EXPERIÊNCIA QUE SE COMPARTILHA. ENSINO QUE APROXIMA.",
-  // Texto editorial provisório: não contém títulos, faixas, datas ou resultados não verificados.
-  bio: "Jefferson Liu é um pilar importante da história e da credibilidade da Meu Treino Diário. Esta biografia é provisória e será substituída por um relato completo sobre sua trajetória nas artes marciais, sua experiência de ensino e sua atuação junto à comunidade, sempre com informações verificadas.",
+  bio: [
+    'Com mais de 14 anos de experiência nas artes marciais, Jefferson Almeida, o "Liu" é fundador e professor da Escola de Lutas Meu Treino Diário, referência no ensino de lutas em Itabira (MG).',
+    "Sua caminhada começou na capoeira, passou pelo Jiu-Jitsu e se consolidou nos ringues e octógonos do Muay Thai e do MMA. Mais do que formar atletas, Liu usa o esporte como ferramenta de disciplina, saúde e transformação pessoal para crianças, jovens e adultos, além de movimentar o cenário local trazendo campeões mundiais e nacionais para seminários na cidade.",
+  ],
+  highlights: [
+    {
+      title: "TRAJETÓRIA NAS ARTES MARCIAIS",
+      items: [
+        "Mais de 14 anos dedicados ao esporte. Iniciou na capoeira, graduou-se no Jiu-Jitsu e construiu carreira competitiva sólida no Muay Thai e no MMA, representando Itabira em grandes eventos estaduais e nacionais.",
+      ],
+    },
+    {
+      title: "EXPERIÊNCIA DE ENSINO",
+      items: [
+        "Há mais de 6 anos à frente da Meu Treino Diário, ministra aulas de Muay Thai, Boxe, Jiu-Jitsu e defesa pessoal para homens, mulheres e crianças. Organizador de aulões e seminários com campeões mundiais em Itabira.",
+      ],
+    },
+    {
+      title: "COMPETIÇÕES E CONQUISTAS",
+      items: [
+        "• Muay Thai: Vencedor por nocaute no Império Muaythai (BH, 2026) e campeão até 60kg no Legends of Fight (2025).",
+        "• Jiu-Jitsu: Campeão Mineiro (2026), Ouro No-Gi no Open Cup Maré Internacional e Bronze no Sul-Americano.",
+      ],
+    },
+  ],
 };
 
 export const galleryItems = [
