@@ -100,7 +100,7 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.75 }}
+            transition={{ duration: 0.7, delay: 0.45 }}
             className="mt-7 grid gap-8 md:grid-cols-[minmax(0,32rem)_auto] md:items-end md:justify-between lg:max-w-5xl"
           >
             <p className="max-w-md text-base leading-7 text-foreground/80 md:text-lg">{hero.description}</p>
@@ -113,7 +113,7 @@ export function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.88 }}
+            transition={{ duration: 0.7, delay: 0.55 }}
             className="mt-8"
           >
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
@@ -136,7 +136,7 @@ export function Hero() {
           aria-label="Rolar para conhecer os valores da escola"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.25 }}
+          transition={{ delay: 0.8 }}
           className="absolute bottom-5 right-0 hidden size-11 items-center justify-center border border-border text-muted-foreground transition-colors hover:border-primary hover:text-primary lg:flex"
         >
           <ArrowDown aria-hidden="true" className="size-4" />
