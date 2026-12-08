@@ -35,3 +35,9 @@ dist-ssr
 # skill emilok
 .agents/skills
 ASSET_AUDIT.md
+
+# Mídias brutas originais e variáveis de ambiente
+src/assets/photos/inbox/
+src/assets/public/videos/inbox/
+.env
+.env.*

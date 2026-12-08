@@ -9,10 +9,22 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+const isGitHubPages = process.env["GITHUB_PAGES"] === "true";
+
 export default defineConfig({
+  ...(isGitHubPages ? { vite: { base: "/itabira-fight-club/" } } : {}),
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
+    ...(isGitHubPages
+      ? {
+          router: { basepath: "/itabira-fight-club" },
+          prerender: {
+            enabled: true,
+            crawlLinks: false,
+          },
+        }
+      : {}),
   },
 });
