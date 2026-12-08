@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import { MotionConfig } from "framer-motion";
 
 import { initAnalytics } from "@/lib/analytics";
 
@@ -22,7 +21,7 @@ export function LandingPage() {
   }, []);
 
   return (
-    <MotionConfig reducedMotion="user">
+    <>
       <a
         href="#conteudo"
         className="fixed left-4 top-3 z-[100] -translate-y-24 bg-primary px-4 py-3 font-body text-sm font-semibold text-primary-foreground transition-transform focus:translate-y-0"
@@ -43,6 +42,6 @@ export function LandingPage() {
       </main>
       <Footer />
       <FloatingContact />
-    </MotionConfig>
+    </>
   );
 }
