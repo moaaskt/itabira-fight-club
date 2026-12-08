@@ -23,8 +23,8 @@ export function Reveal({ children, className, delay = 0, direction = "up" }: Rev
 
     gsap.registerPlugin(ScrollTrigger);
     const isMobile = window.matchMedia("(max-width: 767px)").matches;
-    const x = !isMobile && direction === "left" ? -36 : !isMobile && direction === "right" ? 36 : 0;
-    const y = direction === "up" || isMobile ? 32 : 0;
+    const x = !isMobile && direction === "left" ? -24 : !isMobile && direction === "right" ? 24 : 0;
+    const y = direction === "up" || isMobile ? 24 : 0;
     const context = gsap.context(() => {
       gsap.fromTo(
         element,
@@ -33,7 +33,7 @@ export function Reveal({ children, className, delay = 0, direction = "up" }: Rev
           autoAlpha: 1,
           x: 0,
           y: 0,
-          duration: 0.85,
+          duration: 0.6,
           delay,
           ease: "power3.out",
           scrollTrigger: { trigger: element, start: "top 88%", once: true },
