@@ -7,17 +7,11 @@ function MarqueeHalf() {
   return (
     <div className="flex shrink-0 items-center">
       {repeatedWords.map((word, index) => (
-        <div
-          key={`${word}-${index}`}
-          className="flex shrink-0 items-center text-[clamp(3.75rem,11vw,9.5rem)] leading-[0.98]"
-        >
-          <span className="editorial-title px-[0.38em] py-[0.08em] text-foreground select-none">
+        <div key={`${word}-${index}`} className="flex shrink-0 items-center">
+          <span className="editorial-title px-7 text-4xl text-foreground select-none md:px-12 md:text-6xl">
             {word}
           </span>
-          <span
-            className="h-[0.52em] w-[0.11em] shrink-0 -skew-x-[18deg] bg-primary"
-            aria-hidden="true"
-          />
+          <span className="size-2.5 shrink-0 bg-primary md:size-3" aria-hidden="true" />
         </div>
       ))}
     </div>
@@ -56,7 +50,7 @@ export function ValuesMarquee() {
       ref={sectionRef}
       id="valores"
       aria-label="Valores da escola: disciplina, respeito e superação"
-      className="relative overflow-hidden border-y border-border bg-ink py-5 md:py-7"
+      className="relative overflow-hidden border-y border-border bg-ink py-6 md:py-8"
     >
       <p className="sr-only">Disciplina, respeito e superação.</p>
 
