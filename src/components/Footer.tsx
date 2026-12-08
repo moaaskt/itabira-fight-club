@@ -11,8 +11,8 @@ export function Footer() {
       <div className="section-shell py-12 md:py-16">
         <div className="grid gap-10 border-b border-border pb-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <a href="#inicio" aria-label="Meu Treino Diário — início">
-              <BrandLogo />
+            <a href="#inicio" aria-label="Meu Treino Diário — início" className="inline-flex items-center">
+              <BrandLogo className="h-16 md:h-20" />
             </a>
             <p className="mt-6 max-w-sm text-sm leading-6 text-muted-foreground">
               Disciplina, respeito e superação fazem parte de cada treino.
