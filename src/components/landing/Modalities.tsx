@@ -17,8 +17,8 @@ export function Modalities() {
         <SectionHeading
           id="modalities-title"
           eyebrow="ESCOLHA SEU CAMINHO"
-          title="TRÊS ARTES. UMA MESMA ENTREGA."
-          description="Muay Thai, Jiu-Jitsu e Boxe divulgados pela escola. Consulte diretamente a equipe para conhecer as aulas e tirar suas dúvidas."
+          title="QUATRO MODALIDADES. UMA MESMA ENTREGA."
+          description="Muay Thai, Jiu-Jitsu Adulto, Jiu-Jitsu Kids e Boxe divulgados pela escola. Consulte diretamente a equipe para conhecer as aulas e tirar suas dúvidas."
           number="01"
         />
 

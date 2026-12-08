@@ -2,7 +2,8 @@ import boxeImage from "@/assets/photos/modalities/boxe.webp";
 import boxeCombateImage from "@/assets/photos/modalities/boxe-combate.webp";
 import heroImage from "@/assets/photos/hero/hero-combate.webp";
 import jiuJitsuImage from "@/assets/photos/modalities/jiu-jitsu-adulto.webp";
-import kidsImage from "@/assets/photos/kids/jiu-jitsu-kids.webp";
+import jiuJitsuKidsImage from "@/assets/photos/kids/jiu-jitsu-kids.webp";
+import kidsImage from "@/assets/photos/kids/turma-infantil.webp";
 import muayThaiImage from "@/assets/photos/modalities/muay-thai.webp";
 import professorImage from "@/assets/photos/professor/jefferson-liu.webp";
 import communityImage from "@/assets/photos/gallery/comunidade.webp";
@@ -67,7 +68,7 @@ export const modalities = [
   {
     id: "jiu-jitsu",
     number: "02",
-    name: "JIU-JITSU",
+    name: "JIU-JITSU ADULTO",
     kicker: "Estratégia, controle e evolução",
     description:
       "Técnica e raciocínio se encontram no tatame. O Jiu-Jitsu convida a compreender cada posição, respeitar o parceiro e construir evolução com consistência.",
@@ -76,8 +77,19 @@ export const modalities = [
     position: "object-[50%_22%]",
   },
   {
-    id: "boxe",
+    id: "jiu-jitsu-kids",
     number: "03",
+    name: "JIU-JITSU KIDS",
+    kicker: "Técnica, respeito e disciplina",
+    description:
+      "Aulas voltadas ao desenvolvimento infantil no tatame, unindo técnica, coordenação, respeito aos colegas e disciplina em um ambiente seguro e acolhedor.",
+    image: jiuJitsuKidsImage,
+    alt: "Duas crianças competindo em luta de Jiu-Jitsu no tatame sob observação de árbitro",
+    position: "object-[45%_52%]",
+  },
+  {
+    id: "boxe",
+    number: "04",
     name: "BOXE",
     kicker: "Precisão, defesa e movimento",
     description:

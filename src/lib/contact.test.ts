@@ -22,6 +22,6 @@ describe("Contact destination rules", () => {
 
   it("does not expose MMA as an advertised modality", async () => {
     const { modalities } = await import("@/content/site");
-    expect(modalities.map((modality) => modality.name)).toEqual(["MUAY THAI", "JIU-JITSU", "BOXE"]);
+    expect(modalities.map((modality) => modality.name)).toEqual(["MUAY THAI", "JIU-JITSU ADULTO", "JIU-JITSU KIDS", "BOXE"]);
   });
 });
