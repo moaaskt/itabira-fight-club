@@ -3,6 +3,7 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+@custom-variant pointer-fine (@media (hover: hover) and (pointer: fine));
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -97,6 +98,8 @@
     overflow-x: clip;
     scroll-behavior: smooth;
     background: var(--background);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
@@ -135,6 +138,19 @@
 
   img {
     max-width: 100%;
+  }
+
+  button,
+  a,
+  [role="button"] {
+    touch-action: manipulation;
+  }
+
+  button,
+  [role="button"] {
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
   }
 }
 

@@ -54,7 +54,7 @@ export function GallerySection() {
                 width={item.ratio === "tall" ? "1152" : "1472"}
                 height={item.ratio === "tall" ? "1440" : "1104"}
                 wrapperClassName={cn(ratioClasses[item.ratio])}
-                className="transition-transform duration-700 group-hover:scale-105"
+                className="transition-transform duration-700 pointer-fine:group-hover:scale-105"
               />
               <span className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-90" aria-hidden="true" />
               <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 pb-12">

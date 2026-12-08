@@ -41,7 +41,7 @@ export function Modalities() {
                     height="1440"
                     loading="lazy"
                     wrapperClassName="clip-editorial aspect-[16/10] md:aspect-[16/9]"
-                    className={cn("transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]", modality.position)}
+                    className={cn("transition-transform duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] pointer-fine:group-hover:scale-[1.025]", modality.position)}
                   />
                   <span className="editorial-title absolute -bottom-5 right-4 text-7xl text-foreground/90 md:-bottom-8 md:right-8 md:text-9xl" aria-hidden="true">
                     {modality.number}
