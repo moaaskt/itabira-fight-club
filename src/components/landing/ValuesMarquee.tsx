@@ -1,14 +1,23 @@
 import { useEffect, useRef } from "react";
 
-const words = ["DISCIPLINA", "RESPEITO", "SUPERAÇÃO"];
+const words = ["DISCIPLINA", "RESPEITO", "SUPERAÇÃO"] as const;
+const repeatedWords = [...words, ...words];
 
-function MarqueeSet({ hidden = false }: { hidden?: boolean }) {
+function MarqueeHalf() {
   return (
-    <div className="flex shrink-0 items-center" aria-hidden={hidden || undefined}>
-      {words.map((word) => (
-        <div key={word} className="flex shrink-0 items-center">
-          <span className="editorial-title px-7 text-4xl text-foreground md:px-12 md:text-6xl">{word}</span>
-          <span className="size-2.5 bg-primary md:size-3" aria-hidden="true" />
+    <div className="flex shrink-0 items-center">
+      {repeatedWords.map((word, index) => (
+        <div
+          key={`${word}-${index}`}
+          className="flex shrink-0 items-center text-[clamp(3.75rem,11vw,9.5rem)] leading-[0.98]"
+        >
+          <span className="editorial-title px-[0.38em] py-[0.08em] text-foreground select-none">
+            {word}
+          </span>
+          <span
+            className="h-[0.52em] w-[0.11em] shrink-0 -skew-x-[18deg] bg-primary"
+            aria-hidden="true"
+          />
         </div>
       ))}
     </div>
@@ -43,10 +52,26 @@ export function ValuesMarquee() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="valores" aria-label="Disciplina, respeito e superação" className="overflow-hidden border-y border-border bg-secondary py-6 md:py-8">
-      <div ref={trackRef} className="animate-marquee flex">
-        <MarqueeSet />
-        <MarqueeSet hidden />
+    <section
+      ref={sectionRef}
+      id="valores"
+      aria-label="Valores da escola: disciplina, respeito e superação"
+      className="relative overflow-hidden border-y border-border bg-ink py-5 md:py-7"
+    >
+      <p className="sr-only">Disciplina, respeito e superação.</p>
+
+      <div
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-8 bg-gradient-to-r from-ink to-transparent md:w-20"
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l from-ink to-transparent md:w-20"
+        aria-hidden="true"
+      />
+
+      <div ref={trackRef} aria-hidden="true" className="animate-marquee flex items-center">
+        <MarqueeHalf />
+        <MarqueeHalf />
       </div>
     </section>
   );

@@ -234,7 +234,7 @@
 
 .animate-marquee {
   width: max-content;
-  animation: marquee 24s linear infinite;
+  animation: marquee 38s linear infinite;
 }
 
 .lightbox-overlay[data-state="open"] {
