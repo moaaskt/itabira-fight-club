@@ -89,8 +89,13 @@ export function GallerySection() {
                   <X aria-hidden="true" />
                 </Dialog.Close>
               </div>
-              <div className="flex max-h-[65svh] items-center justify-center overflow-hidden bg-secondary">
-                <img src={selected.image} alt={selected.alt} className="image-grade max-h-[65svh] w-full object-contain" />
+              <div className="flex h-[55svh] max-h-[65svh] items-center justify-center overflow-hidden bg-secondary md:h-[65svh]">
+                <img
+                  key={selected.id}
+                  src={selected.image}
+                  alt={selected.alt}
+                  className="lightbox-image-fade image-grade h-full max-h-[65svh] w-full object-contain"
+                />
               </div>
               <div className="flex items-center justify-between gap-4 px-2 pb-1 pt-4">
                 <button type="button" onClick={() => move(-1)} className="inline-flex min-h-11 items-center gap-2 border border-border px-4 font-body text-xs font-semibold uppercase tracking-wider text-foreground hover:border-primary">
