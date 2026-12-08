@@ -1,5 +1,3 @@
-import { motion } from "framer-motion";
-
 import { modalities } from "@/content/site";
 import { analytics } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
@@ -35,7 +33,7 @@ export function Modalities() {
                 direction={index % 2 === 0 ? "left" : "right"}
                 className={cn("lg:col-span-7", index % 2 === 1 && "lg:order-2")}
               >
-                <motion.div whileHover={{ scale: 0.992 }} transition={{ duration: 0.35 }} className="relative">
+                <div className="relative">
                   <TemporaryImage
                     src={modality.image}
                     alt={modality.alt}
@@ -43,12 +41,12 @@ export function Modalities() {
                     height="1440"
                     loading="lazy"
                     wrapperClassName="clip-editorial aspect-[16/10] md:aspect-[16/9]"
-                    className={cn("transition-transform duration-700 group-hover:scale-[1.025]", modality.position)}
+                    className={cn("transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.025]", modality.position)}
                   />
                   <span className="editorial-title absolute -bottom-5 right-4 text-7xl text-foreground/90 md:-bottom-8 md:right-8 md:text-9xl" aria-hidden="true">
                     {modality.number}
                   </span>
-                </motion.div>
+                </div>
               </Reveal>
 
               <Reveal
