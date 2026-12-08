@@ -71,7 +71,7 @@ export function Hero() {
                 {hero.titleLineOne}
               </motion.span>
             </span>
-            <span className="block overflow-hidden pb-1 pt-[0.18em] -mt-[0.18em]">
+            <span className="block overflow-hidden pb-1 pt-[0.18em]">
               <motion.span
                 className="block text-primary"
                 initial={{ y: "145%" }}

@@ -6,7 +6,7 @@ import { SectionHeading } from "../SectionHeading";
 export function StorySection() {
   return (
     <section id="historia" aria-labelledby="story-title" className="section-pad relative overflow-hidden bg-background">
-      <div className="section-shell">
+      <div className="section-shell relative z-10">
         <div className="grid gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
             <div className="lg:sticky lg:top-32">
@@ -15,6 +15,7 @@ export function StorySection() {
                 eyebrow="NOSSA HISTÓRIA"
                 title="UMA HISTÓRIA CONSTRUÍDA TREINO APÓS TREINO."
                 number="02"
+                className="[&_h2]:leading-[1.12]"
               />
               <Reveal delay={0.12}>
                 <p className="mt-7 max-w-xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
@@ -30,14 +31,17 @@ export function StorySection() {
           <div className="lg:col-span-6">
             <ol className="border-l border-border">
               {storyTimeline.map((item, index) => (
-                <li key={item.title} className="relative border-b border-border py-8 pl-8 first:pt-0 md:pl-12 md:py-10">
-                  <span className="absolute -left-[5px] top-9 size-2.5 bg-primary" aria-hidden="true" />
+                <li key={item.title} className="relative border-b border-border py-8 pl-8 first:pt-0 last:border-b-0 last:pb-0 md:py-10 md:pl-12">
+                  <span
+                    className={`absolute -left-[5px] size-2.5 bg-primary ${index === 0 ? "top-1" : "top-9 md:top-11"}`}
+                    aria-hidden="true"
+                  />
                   <Reveal delay={index * 0.04}>
                     <div className="flex items-start justify-between gap-4">
                       <p className="technical-label text-primary">CAPÍTULO {String(index + 1).padStart(2, "0")}</p>
                       {item.date && <time className="technical-label text-muted-foreground">{item.date}</time>}
                     </div>
-                    <h3 className="editorial-title mt-5 text-3xl md:text-4xl">{item.title}</h3>
+                    <h3 className="editorial-title mt-3 text-3xl md:text-4xl">{item.title}</h3>
                     <p className="mt-4 text-sm leading-7 text-muted-foreground md:text-base">{item.text}</p>
                   </Reveal>
                 </li>

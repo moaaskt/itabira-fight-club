@@ -27,7 +27,7 @@ export function ScheduleSection() {
               <p className="technical-label text-primary">{schedule.eyebrow}</p>
             </div>
 
-            <h2 id="schedule-title" className="editorial-title text-[clamp(2.75rem,5.2vw,5rem)] leading-[1.04] text-foreground">
+            <h2 id="schedule-title" className="editorial-title text-[clamp(2.75rem,5.2vw,5rem)] leading-[1.16] text-foreground">
               <span className="block">{schedule.titleLineOne}</span>
               <span className="block text-primary">{schedule.titleHighlight}</span>
               <span className="block">{schedule.titleLineThree}</span>
