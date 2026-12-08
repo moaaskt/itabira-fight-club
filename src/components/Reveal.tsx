@@ -1,7 +1,6 @@
 import { useEffect, useRef, type ReactNode } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+import { ensureScrollTrigger, gsap } from "@/lib/gsap";
 import { cn } from "@/lib/utils";
 
 type RevealProps = {
@@ -21,7 +20,7 @@ export function Reveal({ children, className, delay = 0, direction = "up" }: Rev
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduceMotion) return;
 
-    gsap.registerPlugin(ScrollTrigger);
+    ensureScrollTrigger();
     const isMobile = window.matchMedia("(max-width: 767px)").matches;
     const x = !isMobile && direction === "left" ? -24 : !isMobile && direction === "right" ? 24 : 0;
     const y = direction === "up" || isMobile ? 24 : 0;

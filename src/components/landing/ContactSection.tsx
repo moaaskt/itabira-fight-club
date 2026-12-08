@@ -14,7 +14,7 @@ export function ContactSection() {
     <section id="contato" aria-labelledby="contact-title" className="relative overflow-hidden bg-background">
       <div className="absolute inset-0" aria-hidden="true">
         {backgroundImage && (
-          <img src={backgroundImage} alt="" loading="lazy" width="1472" height="1104" className="image-grade h-full w-full object-cover object-center opacity-30" />
+          <img src={backgroundImage} alt="" loading="lazy" decoding="async" width="1472" height="1104" className="image-grade h-full w-full object-cover object-center opacity-30" />
         )}
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/60" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background" />

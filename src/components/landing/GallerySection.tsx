@@ -18,8 +18,8 @@ const ratioClasses: Record<GalleryItem["ratio"], string> = {
 
 export function GallerySection() {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const selected = selectedIndex === null ? null : galleryItems[selectedIndex];
-  const selectedStrongContrast = selected !== null && "strongContrast" in selected && selected.strongContrast;
+  const selected = selectedIndex === null ? null : (galleryItems[selectedIndex] ?? null);
+  const selectedStrongContrast = Boolean(selected && "strongContrast" in selected && selected.strongContrast);
 
   function move(direction: number) {
     setSelectedIndex((current) => {
@@ -114,6 +114,7 @@ export function GallerySection() {
                   key={selected.id}
                   src={selected.image}
                   alt={selected.alt}
+                  decoding="async"
                   className={cn(
                     "lightbox-image-fade image-grade h-full max-h-[65svh] w-full object-contain",
                     selectedStrongContrast && "image-grade-strong",

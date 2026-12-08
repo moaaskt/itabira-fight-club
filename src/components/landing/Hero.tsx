@@ -1,10 +1,9 @@
 import { useEffect, useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowDown, ArrowUpRight, MapPin } from "lucide-react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import { hero } from "@/content/site";
+import { ensureScrollTrigger, gsap } from "@/lib/gsap";
 
 import { ContactAvailabilityNote, ContactLink } from "../ContactLink";
 import { Button } from "../ui/button";
@@ -18,7 +17,7 @@ export function Hero() {
     const section = sectionRef.current;
     if (!image || !section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    gsap.registerPlugin(ScrollTrigger);
+    ensureScrollTrigger();
     const context = gsap.context(() => {
       gsap.to(image, {
         yPercent: 10,
