@@ -2,10 +2,10 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 
+import logoTreino from "@/assets/logo-treino.svg";
 import { navigation } from "@/content/site";
 import { cn } from "@/lib/utils";
 
-import { BrandLogo } from "./BrandLogo";
 import { ContactLink } from "./ContactLink";
 
 export function Header() {
@@ -44,8 +44,17 @@ export function Header() {
       )}
     >
       <div className="section-shell flex h-[4.75rem] items-center justify-between gap-6 md:h-20">
-        <a href="#inicio" aria-label="Meu Treino Diário — voltar ao início" onClick={() => setOpen(false)}>
-          <BrandLogo />
+        <a
+          href="#inicio"
+          aria-label="Meu Treino Diário — voltar ao início"
+          onClick={() => setOpen(false)}
+          className="flex shrink-0 items-center"
+        >
+          <img
+            src={logoTreino}
+            alt="Meu Treino Diário — Escola de Lutas"
+            className="h-12 w-auto object-contain md:h-14"
+          />
         </a>
 
         <nav aria-label="Navegação principal" className="hidden items-center gap-6 xl:flex">

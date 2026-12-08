@@ -1,10 +1,13 @@
-import boxeImage from "@/assets/boxe.webp";
-import heroImage from "@/assets/hero-training.webp";
+import boxeImage from "@/assets/photos/modalities/boxe.webp";
+import heroImage from "@/assets/photos/hero/hero-combate.webp";
 import jiuJitsuImage from "@/assets/jiu-jitsu.webp";
 import kidsImage from "@/assets/kids-training.webp";
-import muayThaiImage from "@/assets/muay-thai.webp";
-import professorImage from "@/assets/professor-placeholder.webp";
-import communityImage from "@/assets/community-training.webp";
+import muayThaiImage from "@/assets/photos/modalities/muay-thai.webp";
+import professorImage from "@/assets/photos/professor/jefferson-liu.webp";
+import communityImage from "@/assets/photos/gallery/comunidade.webp";
+import conquistasImage from "@/assets/photos/gallery/conquistas.webp";
+import combateOneImage from "@/assets/photos/gallery/combate-01.webp";
+import combateTwoImage from "@/assets/photos/gallery/combate-02.webp";
 
 export const siteConfig = {
   name: "Meu Treino Diário",
@@ -55,7 +58,7 @@ export const modalities = [
     description:
       "Uma arte de combate que combina golpes, movimentação e consciência corporal. Cada treino é uma oportunidade para desenvolver disciplina, controle e confiança.",
     image: muayThaiImage,
-    alt: "Imagem ilustrativa temporária de praticantes adultos durante um treino de Muay Thai",
+    alt: "Atleta executando chute alto durante treino de Muay Thai da Meu Treino Diário",
     position: "center",
   },
   {
@@ -77,8 +80,8 @@ export const modalities = [
     description:
       "Base, coordenação e repetição com propósito. O Boxe trabalha golpes, deslocamentos e defesa em uma prática que desafia corpo e mente a cada round.",
     image: boxeImage,
-    alt: "Imagem ilustrativa temporária de luvas vermelhas e bandagens em um treino de Boxe",
-    position: "center",
+    alt: "Atleta com luvas de Boxe em estúdio da Escola de Lutas Meu Treino Diário",
+    position: "top",
   },
 ] as const;
 
@@ -125,31 +128,31 @@ export const galleryItems = [
   {
     id: "treino-01",
     image: heroImage,
-    alt: "Imagem ilustrativa temporária de um treino com saco de pancadas",
-    title: "Treino e dedicação",
+    alt: "Combate de Muay Thai em ringue com troca de chutes altos",
+    title: "Combate e ritmo",
     category: "TREINO",
     ratio: "wide",
   },
   {
     id: "comunidade-01",
     image: communityImage,
-    alt: "Imagem ilustrativa temporária de uma turma vista de costas em um tatame",
-    title: "Comunidade e encontros",
+    alt: "Professor e atleta celebrando conquista com medalha na academia",
+    title: "Comunidade e conquistas",
     category: "COMUNIDADE",
     ratio: "standard",
   },
   {
-    id: "tecnica-01",
-    image: jiuJitsuImage,
-    alt: "Imagem ilustrativa temporária de uma posição técnica de Jiu-Jitsu",
-    title: "Técnica no tatame",
-    category: "JIU-JITSU",
+    id: "conquistas-01",
+    image: conquistasImage,
+    alt: "Professor com atletas exibindo medalhas em campeonato",
+    title: "Campeonatos e medalhas",
+    category: "CONQUISTAS",
     ratio: "tall",
   },
   {
     id: "boxe-01",
     image: boxeImage,
-    alt: "Imagem ilustrativa temporária de luvas vermelhas de Boxe",
+    alt: "Atleta com luvas de Boxe em sessão de estúdio",
     title: "Preparação para o round",
     category: "BOXE",
     ratio: "standard",
@@ -157,17 +160,25 @@ export const galleryItems = [
   {
     id: "muay-thai-01",
     image: muayThaiImage,
-    alt: "Imagem ilustrativa temporária de um treino de Muay Thai",
+    alt: "Atleta executando chute alto de Muay Thai",
     title: "Ritmo e movimento",
     category: "MUAY THAI",
     ratio: "tall",
   },
   {
-    id: "infantil-01",
-    image: kidsImage,
-    alt: "Imagem ilustrativa temporária de crianças não identificáveis vistas de costas durante uma atividade",
-    title: "Aprender desde cedo",
-    category: "INFANTIL",
+    id: "combate-01",
+    image: combateOneImage,
+    alt: "Retrato em preto e branco de atleta no octógono",
+    title: "Foco antes da luta",
+    category: "COMBATE",
+    ratio: "standard",
+  },
+  {
+    id: "combate-02",
+    image: combateTwoImage,
+    alt: "Atleta visto de costas no octógono em preto e branco",
+    title: "Presença no cage",
+    category: "COMBATE",
     ratio: "wide",
   },
 ] as const;
