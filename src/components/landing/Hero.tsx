@@ -37,8 +37,8 @@ export function Hero() {
           ref={imageRef}
           src={hero.image}
           alt=""
-          width="1792"
-          height="1008"
+          width="1440"
+          height="965"
           fetchPriority="high"
           className="image-grade h-[112%] w-full scale-[1.03] object-cover object-[64%_center] md:object-center"
         />
