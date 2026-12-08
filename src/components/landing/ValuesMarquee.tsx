@@ -1,14 +1,15 @@
 import { useEffect, useRef } from "react";
 
 const words = ["DISCIPLINA", "RESPEITO", "SUPERAÇÃO"] as const;
-const repeatedWords = [...words, ...words];
+const SEQUENCE_REPEATS = 6;
+const repeatedWords = Array.from({ length: SEQUENCE_REPEATS }, () => words).flat();
 
-function MarqueeHalf() {
+function MarqueeGroup() {
   return (
     <div className="flex shrink-0 items-center">
       {repeatedWords.map((word, index) => (
         <div key={`${word}-${index}`} className="flex shrink-0 items-center">
-          <span className="editorial-title px-7 text-4xl text-foreground select-none md:px-12 md:text-6xl">
+          <span className="editorial-title shrink-0 px-7 text-4xl text-foreground select-none md:px-12 md:text-6xl">
             {word}
           </span>
           <span className="size-2.5 shrink-0 bg-primary md:size-3" aria-hidden="true" />
@@ -63,9 +64,9 @@ export function ValuesMarquee() {
         aria-hidden="true"
       />
 
-      <div ref={trackRef} aria-hidden="true" className="animate-marquee flex items-center">
-        <MarqueeHalf />
-        <MarqueeHalf />
+      <div ref={trackRef} aria-hidden="true" className="animate-marquee flex shrink-0 items-center">
+        <MarqueeGroup />
+        <MarqueeGroup />
       </div>
     </section>
   );
