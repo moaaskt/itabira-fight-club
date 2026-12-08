@@ -100,7 +100,7 @@ export function Header() {
             transition={{ duration: 0.25 }}
             className="h-[calc(100svh-4.75rem)] border-t border-border bg-background md:h-[calc(100svh-5rem)] xl:hidden"
           >
-            <nav aria-label="Navegação móvel" className="section-shell flex h-full flex-col overflow-y-auto py-8">
+            <nav aria-label="Navegação móvel" className="section-shell flex h-full flex-col overflow-y-auto overscroll-contain pt-8 pb-[calc(2rem+env(safe-area-inset-bottom,0px))]">
               <div className="flex flex-col">
                 {navigation.map((item, index) => (
                   <motion.a

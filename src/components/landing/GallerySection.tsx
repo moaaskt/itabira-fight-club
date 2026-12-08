@@ -45,7 +45,7 @@ export function GallerySection() {
               type="button"
               onClick={() => setSelectedIndex(index)}
               className="group relative mb-4 block w-full break-inside-avoid overflow-hidden border border-border text-left"
-              aria-label={`Ampliar imagem temporária: ${item.title}`}
+              // aria-label={`Ampliar imagem temporária: ${item.title}`}
             >
               <TemporaryImage
                 src={item.image}
@@ -75,7 +75,7 @@ export function GallerySection() {
         {selected && (
           <Dialog.Portal>
             <Dialog.Overlay className="lightbox-overlay fixed inset-0 z-[70] bg-background/95 backdrop-blur-md" />
-            <Dialog.Content className="lightbox-content fixed left-1/2 top-1/2 z-[80] max-h-[92svh] w-[calc(100%-2rem)] max-w-6xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto border border-border bg-background p-3 shadow-brand md:p-5">
+            <Dialog.Content className="lightbox-content fixed left-1/2 top-1/2 z-[80] max-h-[92svh] w-[calc(100%-2rem)] max-w-6xl -translate-x-1/2 -translate-y-1/2 overflow-y-auto overscroll-contain border border-border bg-background p-3 shadow-brand md:p-5">
               <div className="flex items-start justify-between gap-4 px-2 pb-4 pt-1">
                 <div>
                   <Dialog.Title className="font-display text-2xl uppercase text-foreground md:text-3xl">

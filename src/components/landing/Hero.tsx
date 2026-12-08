@@ -48,9 +48,6 @@ export function Hero() {
       </div>
 
       <div className="technical-grid absolute inset-y-0 right-0 hidden w-1/3 opacity-40 lg:block" aria-hidden="true" />
-      <span className="technical-label absolute bottom-7 right-6 z-10 border border-foreground/20 bg-background/70 px-2 py-1 text-[0.5rem] text-muted-foreground md:right-10">
-        IMAGEM ILUSTRATIVA TEMPORÁRIA
-      </span>
 
       <div className="section-shell relative z-10 flex min-h-svh flex-col justify-end pb-16 pt-32 md:pb-20 md:pt-36">
         <div className="max-w-6xl">
