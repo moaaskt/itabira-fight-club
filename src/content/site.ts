@@ -34,6 +34,7 @@ export const siteConfig = {
 
 export const navigation = [
   { label: "Modalidades", href: "#modalidades" },
+  { label: "Horários", href: "#horarios" },
   { label: "Infantil", href: "#infantil" },
   { label: "Nossa história", href: "#historia" },
   { label: "Professor", href: "#professor" },
@@ -85,6 +86,64 @@ export const modalities = [
     position: "top",
   },
 ] as const;
+
+export type ScheduleSlot = {
+  time: string;
+  modality: string;
+};
+
+export type ScheduleDayGroup = {
+  id: string;
+  index: string;
+  days: string;
+  shortLabel: string;
+  slots: readonly ScheduleSlot[];
+};
+
+export const schedule = {
+  eyebrow: "HORÁRIOS DE TREINAMENTO · ITABIRA MG",
+  titleLineOne: "SEU TREINO.",
+  titleHighlight: "SEU HORÁRIO.",
+  titleLineThree: "SUA EVOLUÇÃO.",
+  description:
+    "Confira a grade oficial de aulas da Meu Treino Diário. Consulte a equipe para confirmar disponibilidade na turma desejada e agendar sua visita.",
+  summaryLabel: "GRADE SEMANAL OFICIAL · SEGUNDA A SÁBADO",
+  ctaLabel: "CONSULTAR TURMAS",
+  ctaMessage: "Olá! Quero consultar os horários e turmas da Meu Treino Diário.",
+  groups: [
+    {
+      id: "segunda-quarta",
+      index: "01",
+      days: "SEGUNDA E QUARTA",
+      shortLabel: "SEG · QUA",
+      slots: [
+        { time: "17:30", modality: "Jiu-Jitsu Adulto" },
+        { time: "18:30", modality: "Muay Thai Feminino" },
+        { time: "19:30", modality: "Boxe" },
+      ],
+    },
+    {
+      id: "terca-quinta",
+      index: "02",
+      days: "TERÇA E QUINTA",
+      shortLabel: "TER · QUI",
+      slots: [
+        { time: "07:00", modality: "Muay Thai Feminino" },
+        { time: "10:00", modality: "Jiu-Jitsu Adulto" },
+        { time: "18:00", modality: "Jiu-Jitsu Kids" },
+        { time: "19:00", modality: "Muay Thai Feminino" },
+        { time: "20:00", modality: "Muay Thai Masculino" },
+      ],
+    },
+    {
+      id: "sabado",
+      index: "03",
+      days: "SÁBADO",
+      shortLabel: "SÁB",
+      slots: [{ time: "08:00", modality: "Muay Thai Feminino" }],
+    },
+  ] as const satisfies readonly ScheduleDayGroup[],
+} as const;
 
 export const kids = {
   image: kidsImage,

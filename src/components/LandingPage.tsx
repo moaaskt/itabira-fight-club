@@ -12,6 +12,7 @@ import { KidsSection } from "./landing/KidsSection";
 import { LocationSection } from "./landing/LocationSection";
 import { Modalities } from "./landing/Modalities";
 import { ProfessorSection } from "./landing/ProfessorSection";
+import { ScheduleSection } from "./landing/ScheduleSection";
 import { StorySection } from "./landing/StorySection";
 import { ValuesMarquee } from "./landing/ValuesMarquee";
 
@@ -33,6 +34,7 @@ export function LandingPage() {
         <Hero />
         <ValuesMarquee />
         <Modalities />
+        <ScheduleSection />
         <KidsSection />
         <StorySection />
         <ProfessorSection />
