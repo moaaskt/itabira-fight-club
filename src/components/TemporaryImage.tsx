@@ -8,7 +8,7 @@ type TemporaryImageProps = ImgHTMLAttributes<HTMLImageElement> & {
 };
 
 export function TemporaryImage({
-  label = "IMAGEM TEMPORÁRIA",
+  label,
   decoding = "async",
   wrapperClassName,
   className,
@@ -18,9 +18,11 @@ export function TemporaryImage({
   return (
     <span className={cn("relative block overflow-hidden bg-secondary", wrapperClassName)}>
       <img {...props} decoding={decoding} alt={alt} className={cn("image-grade h-full w-full object-cover", className)} />
-      <span className="absolute bottom-3 left-3 z-10 border border-foreground/25 bg-background/85 px-2.5 py-1.5 font-body text-[0.55rem] font-bold tracking-[0.16em] text-foreground backdrop-blur-sm">
-        {label}
-      </span>
+      {label && (
+        <span className="absolute bottom-3 left-3 z-10 border border-foreground/25 bg-background/85 px-2.5 py-1.5 font-body text-[0.55rem] font-bold tracking-[0.16em] text-foreground backdrop-blur-sm">
+          {label}
+        </span>
+      )}
     </span>
   );
 }

@@ -35,7 +35,7 @@ export function GallerySection() {
           id="gallery-title"
           eyebrow="NOSSO ACERVO"
           title="CADA REGISTRO CONTA UMA PARTE DESSA HISTÓRIA."
-          description="Uma galeria preparada para receber fotos reais de treinos, turmas, seminários, eventos e conquistas da comunidade. As imagens abaixo são ilustrativas e temporárias."
+          description="Registros de treinos, turmas, seminários, eventos e conquistas da nossa comunidade."
           number="03"
         />
 
@@ -49,7 +49,7 @@ export function GallerySection() {
                 type="button"
                 onClick={() => setSelectedIndex(index)}
                 className="group relative mb-4 block w-full break-inside-avoid overflow-hidden border border-border text-left"
-                // aria-label={`Ampliar imagem temporária: ${item.title}`}
+                aria-label={`Ampliar imagem: ${item.title}`}
               >
                 <TemporaryImage
                   src={item.image}
@@ -76,7 +76,7 @@ export function GallerySection() {
                   </>
                 )}
                 <span className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent opacity-90" aria-hidden="true" />
-                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 pb-12">
+                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5">
                   <span>
                     <span className="technical-label block text-primary">{item.category}</span>
                     <span className="mt-2 block font-display text-2xl uppercase text-foreground">{item.title}</span>
@@ -102,7 +102,7 @@ export function GallerySection() {
                     {selected.title}
                   </Dialog.Title>
                   <Dialog.Description className="technical-label mt-2 text-muted-foreground">
-                    {selected.category} · IMAGEM ILUSTRATIVA TEMPORÁRIA
+                    {selected.category}
                   </Dialog.Description>
                 </div>
                 <Dialog.Close className="flex size-11 shrink-0 items-center justify-center border border-border text-foreground transition-colors hover:border-primary hover:text-primary" aria-label="Fechar imagem">

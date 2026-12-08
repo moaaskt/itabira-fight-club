@@ -15,8 +15,7 @@ export function ProfessorSection() {
             <div className="relative ml-0 md:ml-8">
               <TemporaryImage
                 src={professor.image}
-                alt="Placeholder temporário de um instrutor não identificável, fotografado de costas; substituir por foto real do professor Jefferson Liu"
-                label="FOTO DO PROFESSOR · PLACEHOLDER"
+                alt="Retrato do professor Jefferson Liu da Escola de Lutas Meu Treino Diário"
                 width="1152"
                 height="1440"
                 loading="lazy"
