@@ -22,9 +22,13 @@ export function Footer() {
 
           <div>
             <h2 className="technical-label text-foreground">NAVEGAÇÃO</h2>
-            <nav aria-label="Navegação do rodapé" className="mt-5 flex flex-col items-start gap-3">
+            <nav aria-label="Navegação do rodapé" className="mt-5 flex flex-col items-start gap-1 md:gap-3">
               {navigation.map((item) => (
-                <a key={item.href} href={item.href} className="text-sm text-muted-foreground transition-colors hover:text-foreground">
+                <a
+                  key={item.href}
+                  href={item.href}
+                  className="inline-flex min-h-11 items-center py-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground md:min-h-0 md:py-0"
+                >
                   {item.label}
                 </a>
               ))}
@@ -38,11 +42,17 @@ export function Footer() {
               target="_blank"
               rel="noreferrer"
               onClick={() => analytics.instagramClick("footer")}
-              className="mt-5 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="mt-4 inline-flex min-h-11 items-center gap-2 py-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground md:mt-5 md:min-h-0 md:py-0"
             >
               <Instagram className="size-4 text-primary" aria-hidden="true" /> @meutreinodiario_
             </a>
-            <a href={siteConfig.mapsUrl} target="_blank" rel="noreferrer" onClick={analytics.locationClick} className="mt-5 flex items-start gap-2 text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground">
+            <a
+              href={siteConfig.mapsUrl}
+              target="_blank"
+              rel="noreferrer"
+              onClick={analytics.locationClick}
+              className="mt-3 flex min-h-11 items-start gap-2 py-2 text-sm leading-6 text-muted-foreground transition-colors hover:text-foreground md:mt-5 md:min-h-0 md:py-0"
+            >
               <MapPin className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
               <span>
                 {siteConfig.address.street}<br />{siteConfig.address.neighborhood}<br />{siteConfig.address.city} — {siteConfig.address.state}
@@ -56,7 +66,10 @@ export function Footer() {
           <p className="text-xs leading-5 text-muted-foreground">
             © {new Date().getFullYear()} Escola de Lutas Meu Treino Diário. Conteúdo e acervo em atualização.
           </p>
-          <a href="#inicio" className="inline-flex items-center gap-2 font-body text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground">
+          <a
+            href="#inicio"
+            className="inline-flex min-h-11 items-center gap-2 self-start py-2.5 font-body text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:text-foreground md:min-h-0 md:self-auto md:py-0"
+          >
             Voltar ao topo <ArrowUp className="size-4 text-primary" aria-hidden="true" />
           </a>
         </div>
