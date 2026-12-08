@@ -20,13 +20,13 @@ export function KidsSection() {
         <Reveal direction="left" className="relative min-h-[24rem] min-w-0 overflow-hidden bg-background lg:min-h-full">
           <TemporaryImage
             src={kids.image}
-            alt="Turma infantil de quimono alinhada com o professor Jefferson Liu na Escola de Lutas Meu Treino Diário"
+            alt="Duas crianças competindo em luta de Jiu-Jitsu no tatame sob observação de árbitro"
             label="TURMA INFANTIL · MEU TREINO DIÁRIO"
-            width="1440"
-            height="1800"
+            width="1537"
+            height="1023"
             loading="lazy"
             wrapperClassName="absolute inset-0 h-full min-h-[24rem]"
-            className="image-grade-strong object-center"
+            className="image-grade-strong object-[45%_55%]"
           />
           <div
             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background/85 via-transparent to-background/40"

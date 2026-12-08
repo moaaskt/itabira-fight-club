@@ -1,7 +1,8 @@
 import boxeImage from "@/assets/photos/modalities/boxe.webp";
+import boxeCombateImage from "@/assets/photos/modalities/boxe-combate.webp";
 import heroImage from "@/assets/photos/hero/hero-combate.webp";
-import jiuJitsuImage from "@/assets/jiu-jitsu.webp";
-import kidsImage from "@/assets/photos/kids/turma-infantil.webp";
+import jiuJitsuImage from "@/assets/photos/modalities/jiu-jitsu-adulto.webp";
+import kidsImage from "@/assets/photos/kids/jiu-jitsu-kids.webp";
 import muayThaiImage from "@/assets/photos/modalities/muay-thai.webp";
 import professorImage from "@/assets/photos/professor/jefferson-liu.webp";
 import communityImage from "@/assets/photos/gallery/comunidade.webp";
@@ -71,8 +72,8 @@ export const modalities = [
     description:
       "Técnica e raciocínio se encontram no tatame. O Jiu-Jitsu convida a compreender cada posição, respeitar o parceiro e construir evolução com consistência.",
     image: jiuJitsuImage,
-    alt: "Imagem ilustrativa temporária de praticantes adultos em uma posição técnica de Jiu-Jitsu",
-    position: "center",
+    alt: "Atleta Jefferson Liu com kimono azul e faixa marrom exibindo medalha no pódio de campeonato de Jiu-Jitsu",
+    position: "object-[50%_22%]",
   },
   {
     id: "boxe",
@@ -81,9 +82,9 @@ export const modalities = [
     kicker: "Precisão, defesa e movimento",
     description:
       "Base, coordenação e repetição com propósito. O Boxe trabalha golpes, deslocamentos e defesa em uma prática que desafia corpo e mente a cada round.",
-    image: boxeImage,
-    alt: "Atleta com luvas de Boxe em estúdio da Escola de Lutas Meu Treino Diário",
-    position: "top",
+    image: boxeCombateImage,
+    alt: "Combate de Boxe em ringue com troca de golpes entre atletas usando luvas vermelhas e azuis",
+    position: "object-[center_22%]",
   },
 ] as const;
 
