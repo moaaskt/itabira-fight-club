@@ -289,7 +289,8 @@ export const galleryItems = [
 ] as const;
 
 export const seo = {
+  siteUrl: "https://meutreinodiario.moadev.com.br",
   title: "Escola de Lutas Meu Treino Diário | Itabira - MG",
   description:
-    "Escola de lutas em Itabira, MG, com Muay Thai, Jiu-Jitsu e Boxe. Conheça a Meu Treino Diário, as aulas infantis e a nova localização.",
+    "Escola de lutas em Itabira - MG com aulas de Muay Thai, Jiu-Jitsu Adulto, Jiu-Jitsu infantil e Boxe. Conheça os horários, o professor Jefferson Liu e a Meu Treino Diário.",
 } as const;

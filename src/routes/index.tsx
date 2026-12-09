@@ -3,10 +3,14 @@ import { createFileRoute } from "@tanstack/react-router";
 import { LandingPage } from "@/components/LandingPage";
 import { seo, siteConfig } from "@/content/site";
 
+const canonicalUrl = `${seo.siteUrl}/`;
+const ogImageUrl = `${seo.siteUrl}/og-meu-treino-diario.jpg`;
+
 const structuredData = {
   "@context": "https://schema.org",
   "@type": ["LocalBusiness", "SportsActivityLocation"],
   name: siteConfig.fullName,
+  url: canonicalUrl,
   description: seo.description,
   address: {
     "@type": "PostalAddress",
@@ -33,11 +37,13 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: seo.title },
       { property: "og:description", content: seo.description },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/" },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:url", content: canonicalUrl },
+      { property: "og:image", content: ogImageUrl },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: ogImageUrl },
     ],
-    // Canonical relativo: o domínio definitivo será resolvido após a publicação.
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: canonicalUrl }],
     scripts: [{ type: "application/ld+json", children: JSON.stringify(structuredData) }],
   }),
 });
