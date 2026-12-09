@@ -19,7 +19,7 @@ export function StorySection() {
               />
               <Reveal delay={0.12}>
                 <p className="mt-7 max-w-xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
-                  Uma escola de lutas também se constrói nos encontros: na comunidade, nos seminários, nas graduações, nos campeonatos e no trabalho coletivo. Este espaço está preparado para preservar esses capítulos com o acervo e as datas confirmadas pela escola.
+                  A história da escola é feita pelos treinos diários, seminários, graduações e campeonatos em Itabira. Os registros e datas estão sendo reunidos aqui com o acervo da academia.
                 </p>
                 <p className="technical-label mt-8 border-l-2 border-primary pl-4 text-muted-foreground">
                   DATAS E REGISTROS HISTÓRICOS EM ATUALIZAÇÃO

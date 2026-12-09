@@ -17,13 +17,8 @@ const structuredData = {
     streetAddress: `${siteConfig.address.street}, ${siteConfig.address.neighborhood}`,
     addressLocality: siteConfig.address.city,
     addressRegion: siteConfig.address.state,
-    postalCode: siteConfig.address.postalCode,
+    ...(siteConfig.address.postalCode ? { postalCode: siteConfig.address.postalCode } : {}),
     addressCountry: "BR",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: -19.6427579,
-    longitude: -43.2379353,
   },
   sameAs: [siteConfig.instagramUrl],
 };

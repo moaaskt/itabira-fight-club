@@ -108,7 +108,7 @@ export function Header() {
           <img
             src={logoTreino}
             alt="Meu Treino Diário — Escola de Lutas"
-            className="h-12 w-auto object-contain md:h-14"
+            className="h-14 w-auto object-contain md:h-16"
           />
         </a>
 

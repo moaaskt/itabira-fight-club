@@ -24,14 +24,15 @@ export const siteConfig = {
   // Enquanto estiver vazio, todos os CTAs de contato usam o Instagram oficial da escola.
   whatsappNumber: "",
   mapsUrl:
-    "https://www.google.com/maps/place/Tv.+Avelar+Machado,+46+-+Hamilton,+Itabira+-+MG,+35900-519/@-19.6427579,-43.2379353,17z/",
-  mapsEmbedUrl: "https://www.google.com/maps?q=-19.6427579,-43.2379353&z=17&output=embed",
+    "https://www.google.com/maps/search/?api=1&query=Rua+Sergipe,+131,+Bairro+Amazonas,+Itabira,+MG",
+  mapsEmbedUrl:
+    "https://www.google.com/maps?q=Rua+Sergipe,+131,+Bairro+Amazonas,+Itabira,+MG&z=17&output=embed",
   address: {
-    street: "Travessa Avelar Machado, 46",
-    neighborhood: "Bairro Hamilton",
+    street: "Rua Sergipe, 131",
+    neighborhood: "Bairro Amazonas",
     city: "Itabira",
     state: "MG",
-    postalCode: "35900-519",
+    postalCode: "",
   },
 } as const;
 
@@ -42,7 +43,7 @@ export const navigation = [
   { label: "Nossa história", href: "#historia" },
   { label: "Professor", href: "#professor" },
   { label: "Galeria", href: "#galeria" },
-  { label: "Nova sede", href: "#localizacao" },
+  { label: "Localização", href: "#localizacao" },
 ] as const;
 
 export const hero = {
@@ -51,7 +52,7 @@ export const hero = {
   titleLineOne: "MAIS QUE LUTAR.",
   titleLineTwo: "É EVOLUIR",
   titleLineThree: "TODOS OS DIAS.",
-  description: "Disciplina, respeito e superação fazem parte de cada treino.",
+  description: "Aulas de Muay Thai, Jiu-Jitsu Adulto e Kids e Boxe em Itabira.",
 };
 
 export const modalities = [
@@ -61,7 +62,7 @@ export const modalities = [
     name: "MUAY THAI",
     kicker: "Técnica, ritmo e presença",
     description:
-      "Uma arte de combate que combina golpes, movimentação e consciência corporal. Cada treino é uma oportunidade para desenvolver disciplina, controle e confiança.",
+      "Aulas com foco em técnica de golpeio, ritmo e condicionamento físico, para quem está começando ou já treina.",
     image: muayThaiImage,
     alt: "Atleta executando chute alto durante treino de Muay Thai da Meu Treino Diário",
     position: "center",
@@ -72,7 +73,7 @@ export const modalities = [
     name: "JIU-JITSU ADULTO",
     kicker: "Estratégia, controle e evolução",
     description:
-      "Técnica e raciocínio se encontram no tatame. O Jiu-Jitsu convida a compreender cada posição, respeitar o parceiro e construir evolução com consistência.",
+      "Fundamentos, controle de posições e prática constante no tatame para adultos, do iniciante a quem já treina e compete.",
     image: jiuJitsuImage,
     alt: "Atleta Jefferson Liu com kimono azul e faixa marrom exibindo medalha no pódio de campeonato de Jiu-Jitsu",
     position: "object-[50%_22%]",
@@ -83,7 +84,7 @@ export const modalities = [
     name: "JIU-JITSU KIDS",
     kicker: "Técnica, respeito e disciplina",
     description:
-      "Aulas voltadas ao desenvolvimento infantil no tatame, unindo técnica, coordenação, respeito aos colegas e disciplina em um ambiente seguro e acolhedor.",
+      "Aulas voltadas para coordenação, atenção e respeito às regras do tatame, com acompanhamento próximo do professor.",
     image: jiuJitsuKidsImage,
     alt: "Duas crianças competindo em luta de Jiu-Jitsu no tatame sob observação de árbitro",
     position: "object-[45%_52%]",
@@ -94,7 +95,7 @@ export const modalities = [
     name: "BOXE",
     kicker: "Precisão, defesa e movimento",
     description:
-      "Base, coordenação e repetição com propósito. O Boxe trabalha golpes, deslocamentos e defesa em uma prática que desafia corpo e mente a cada round.",
+      "Trabalho de guarda, deslocamento e combinação de golpes para desenvolver técnica de ringue e condicionamento físico.",
     image: boxeCombateImage,
     alt: "Combate de Boxe em ringue com troca de golpes entre atletas usando luvas vermelhas e azuis",
     position: "object-[center_22%]",
@@ -163,7 +164,7 @@ export const kids = {
   image: kidsImage,
   title: "DISCIPLINA QUE VAI ALÉM DO TATAME.",
   description:
-    "Nas aulas infantis, a luta é caminho para aprender respeito, confiança e convivência. Um processo conduzido com acompanhamento responsável, no qual cada conquista começa pela segurança e pelo desenvolvimento de cada criança.",
+    "Nas aulas infantis, as crianças aprendem os fundamentos da luta em um ambiente seguro, com acompanhamento próximo do professor, atenção à convivência e respeito aos limites de cada aluno.",
 };
 
 export const storyTimeline = [

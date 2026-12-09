@@ -12,7 +12,7 @@ export function Footer() {
         <div className="grid gap-10 border-b border-border pb-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
             <a href="#inicio" aria-label="Meu Treino Diário — início" className="inline-flex items-center">
-              <BrandLogo className="h-16 md:h-20" />
+              <BrandLogo className="h-24 md:h-28" />
             </a>
             <p className="mt-6 max-w-sm text-sm leading-6 text-muted-foreground">
               Disciplina, respeito e superação fazem parte de cada treino.
@@ -58,13 +58,13 @@ export function Footer() {
                 {siteConfig.address.street}<br />{siteConfig.address.neighborhood}<br />{siteConfig.address.city} — {siteConfig.address.state}
               </span>
             </a>
-            <p className="technical-label mt-4 text-primary">NOVA LOCALIZAÇÃO · EM MUDANÇA</p>
+            <p className="technical-label mt-4 text-primary">LOCALIZAÇÃO ATUAL</p>
           </div>
         </div>
 
         <div className="flex flex-col gap-5 pt-7 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs leading-5 text-muted-foreground">
-            © {new Date().getFullYear()} Escola de Lutas Meu Treino Diário. Conteúdo e acervo em atualização.
+            © {new Date().getFullYear()} Escola de Lutas Meu Treino Diário.
           </p>
           <a
             href="#inicio"
