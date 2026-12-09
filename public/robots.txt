@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://meutreinodiario.moadev.com.br/sitemap.xml
