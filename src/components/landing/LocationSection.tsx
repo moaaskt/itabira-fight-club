@@ -20,7 +20,7 @@ export function LocationSection() {
               ONDE TREINAMOS EM ITABIRA.
             </h2>
             <p className="mt-7 text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
-              A Meu Treino Diário atende no Bairro Hamilton, em Itabira. Confira o endereço abaixo ou abra a rota direta no Google Maps.
+              A Meu Treino Diário atende no Bairro Amazonas, em Itabira. Confira o endereço abaixo ou abra a rota direta no Google Maps.
             </p>
 
             <address className="mt-9 border-l-2 border-primary pl-5 not-italic">
@@ -32,8 +32,12 @@ export function LocationSection() {
               </span>
               <span className="mt-2 block text-sm leading-6 text-muted-foreground">
                 {siteConfig.address.neighborhood} · {siteConfig.address.city} — {siteConfig.address.state}
-                <br />
-                CEP {siteConfig.address.postalCode}
+                {siteConfig.address.postalCode && (
+                  <>
+                    <br />
+                    CEP {siteConfig.address.postalCode}
+                  </>
+                )}
               </span>
             </address>
 
@@ -54,9 +58,6 @@ export function LocationSection() {
             className="absolute inset-0 h-full w-full grayscale contrast-125 opacity-75"
           />
           <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-secondary to-transparent" aria-hidden="true" />
-          <span className="technical-label absolute bottom-5 left-5 border border-border bg-background/90 px-3 py-2 text-foreground backdrop-blur-sm">
-            ITABIRA · MG / 19.6428° S · 43.2379° W
-          </span>
         </Reveal>
       </div>
     </section>

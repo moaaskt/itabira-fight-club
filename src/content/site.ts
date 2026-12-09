@@ -24,14 +24,15 @@ export const siteConfig = {
   // Enquanto estiver vazio, todos os CTAs de contato usam o Instagram oficial da escola.
   whatsappNumber: "",
   mapsUrl:
-    "https://www.google.com/maps/place/Tv.+Avelar+Machado,+46+-+Hamilton,+Itabira+-+MG,+35900-519/@-19.6427579,-43.2379353,17z/",
-  mapsEmbedUrl: "https://www.google.com/maps?q=-19.6427579,-43.2379353&z=17&output=embed",
+    "https://www.google.com/maps/search/?api=1&query=Rua+Sergipe,+131,+Bairro+Amazonas,+Itabira,+MG",
+  mapsEmbedUrl:
+    "https://www.google.com/maps?q=Rua+Sergipe,+131,+Bairro+Amazonas,+Itabira,+MG&z=17&output=embed",
   address: {
-    street: "Travessa Avelar Machado, 46",
-    neighborhood: "Bairro Hamilton",
+    street: "Rua Sergipe, 131",
+    neighborhood: "Bairro Amazonas",
     city: "Itabira",
     state: "MG",
-    postalCode: "35900-519",
+    postalCode: "",
   },
 } as const;
 
