@@ -14,18 +14,18 @@ export function LocationSection() {
           <Reveal direction="left" className="mx-auto w-full max-w-xl px-6 md:px-12 lg:px-16">
             <div className="mb-6 flex items-center gap-4">
               <span className="red-line" aria-hidden="true" />
-              <p className="technical-label text-primary">NOVA LOCALIZAÇÃO · EM MUDANÇA</p>
+              <p className="technical-label text-primary">LOCALIZAÇÃO ATUAL</p>
             </div>
             <h2 id="location-title" className="editorial-title text-[clamp(3.25rem,5.8vw,6.5rem)]">
-              UMA NOVA CASA. A MESMA PAIXÃO PELA LUTA.
+              ONDE TREINAMOS EM ITABIRA.
             </h2>
             <p className="mt-7 text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
-              A Meu Treino Diário está de mudança para um novo espaço em Itabira. Consulte o endereço e fale com a escola para acompanhar as próximas orientações.
+              A Meu Treino Diário atende no Bairro Hamilton, em Itabira. Confira o endereço abaixo ou abra a rota direta no Google Maps.
             </p>
 
             <address className="mt-9 border-l-2 border-primary pl-5 not-italic">
               <span className="technical-label flex items-center gap-2 text-foreground">
-                <MapPin className="size-4 text-primary" aria-hidden="true" /> ENDEREÇO DA NOVA LOCALIZAÇÃO
+                <MapPin className="size-4 text-primary" aria-hidden="true" /> ENDEREÇO ATUAL
               </span>
               <span className="mt-4 block font-display text-2xl uppercase leading-tight text-foreground md:text-3xl">
                 {siteConfig.address.street}
@@ -47,7 +47,7 @@ export function LocationSection() {
 
         <Reveal direction="right" className="relative min-h-[26rem] border-t border-border lg:min-h-full lg:border-l lg:border-t-0">
           <iframe
-            title="Mapa da nova localização da Escola de Lutas Meu Treino Diário em Itabira"
+            title="Mapa da localização atual da Escola de Lutas Meu Treino Diário em Itabira"
             src={siteConfig.mapsEmbedUrl}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"

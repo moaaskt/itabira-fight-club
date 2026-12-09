@@ -58,7 +58,7 @@ export function Footer() {
                 {siteConfig.address.street}<br />{siteConfig.address.neighborhood}<br />{siteConfig.address.city} — {siteConfig.address.state}
               </span>
             </a>
-            <p className="technical-label mt-4 text-primary">NOVA LOCALIZAÇÃO · EM MUDANÇA</p>
+            <p className="technical-label mt-4 text-primary">LOCALIZAÇÃO ATUAL</p>
           </div>
         </div>
 

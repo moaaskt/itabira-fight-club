@@ -28,14 +28,14 @@ export function ContactSection() {
             <p className="technical-label text-primary">SEU PRÓXIMO PASSO</p>
           </div>
           <h2 id="contact-title" className="editorial-title max-w-6xl text-[clamp(4rem,9.5vw,10rem)]">
-            SUA PRÓXIMA <span className="text-primary">CONQUISTA</span> COMEÇA NO TREINO.
+            Venha fazer parte do <span className="text-primary">nosso time.</span>
           </h2>
         </Reveal>
 
         <Reveal delay={0.12} className="mt-10 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
             <p className="max-w-xl text-base leading-7 text-muted-foreground md:text-lg md:leading-8">
-              Quer conhecer a escola, consultar uma modalidade ou saber mais sobre as aulas infantis? Fale com a Meu Treino Diário e dê o primeiro passo.
+              Quer conhecer a academia ou consultar os horários? Fale com a nossa equipe.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <ContactLink source="final_contact" message="Olá! Quero começar a treinar na Meu Treino Diário.">
