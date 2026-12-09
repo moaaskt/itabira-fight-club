@@ -1,5 +1,5 @@
-import boxeImage from "@/assets/photos/modalities/boxe.webp";
 import boxeCombateImage from "@/assets/photos/modalities/boxe-combate.webp";
+import boxePreparacaoImage from "@/assets/photos/gallery/boxe-preparacao.webp";
 import heroImage from "@/assets/photos/hero/hero-combate.webp";
 import jiuJitsuImage from "@/assets/photos/modalities/jiu-jitsu-adulto.webp";
 import jiuJitsuKidsImage from "@/assets/photos/kids/jiu-jitsu-kids.webp";
@@ -10,6 +10,7 @@ import communityImage from "@/assets/photos/gallery/comunidade.webp";
 import conquistasImage from "@/assets/photos/gallery/conquistas.webp";
 import combateOneImage from "@/assets/photos/gallery/combate-01.webp";
 import combateTwoImage from "@/assets/photos/gallery/combate-02.webp";
+import instrucaoMilitarImage from "@/assets/photos/gallery/instrucao-militar.webp";
 import kidsGalleryImage from "@/assets/photos/kids/conquistas-infantil.webp";
 
 export const siteConfig = {
@@ -247,7 +248,7 @@ export const galleryItems = [
   },
   {
     id: "boxe-01",
-    image: boxeImage,
+    image: boxePreparacaoImage,
     alt: "Atleta com luvas de Boxe em sessão de estúdio",
     title: "Preparação para o round",
     category: "BOXE",
@@ -285,6 +286,14 @@ export const galleryItems = [
     category: "INFANTIL",
     ratio: "tall",
     strongContrast: true,
+  },
+  {
+    id: "instrucao-militar-01",
+    image: instrucaoMilitarImage,
+    alt: "Instrução de defesa pessoal ministrada pelo professor Jefferson Liu para a PMMG (12ª RPM / 26º BPM)",
+    title: "Instrução Militar",
+    category: "DEFESA PESSOAL",
+    ratio: "tall",
   },
 ] as const;
 
