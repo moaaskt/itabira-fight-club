@@ -33,6 +33,8 @@ jobs:
       - name: Build static prerendered site
         env:
           GITHUB_PAGES: "true"
+          CUSTOM_DOMAIN: "true"
+          VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
         run: npm run build
 
       - name: Add .nojekyll for GitHub Pages
