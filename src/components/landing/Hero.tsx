@@ -31,7 +31,12 @@ export function Hero() {
   const lineTransition = { duration: 0.85, ease: [0.22, 1, 0.36, 1] as const };
 
   return (
-    <section ref={sectionRef} id="inicio" aria-labelledby="hero-title" className="relative min-h-svh overflow-hidden bg-background">
+    <section
+      ref={sectionRef}
+      id="inicio"
+      aria-labelledby="hero-title"
+      className="relative min-h-svh overflow-hidden bg-background"
+    >
       <div className="absolute inset-0" aria-hidden="true">
         <img
           ref={imageRef}
@@ -46,7 +51,10 @@ export function Hero() {
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background/55" />
       </div>
 
-      <div className="technical-grid absolute inset-y-0 right-0 hidden w-1/3 opacity-40 lg:block" aria-hidden="true" />
+      <div
+        className="technical-grid absolute inset-y-0 right-0 hidden w-1/3 opacity-40 lg:block"
+        aria-hidden="true"
+      />
 
       <div className="section-shell relative z-10 flex min-h-svh flex-col justify-end pb-16 pt-32 md:pb-20 md:pt-36">
         <div className="max-w-6xl">
@@ -99,7 +107,9 @@ export function Hero() {
             transition={{ duration: 0.7, delay: 0.45 }}
             className="mt-7 grid gap-8 md:grid-cols-[minmax(0,32rem)_auto] md:items-end md:justify-between lg:max-w-5xl"
           >
-            <p className="max-w-md text-base leading-7 text-foreground/80 md:text-lg">{hero.description}</p>
+            <p className="max-w-md text-base leading-7 text-foreground/80 md:text-lg">
+              {hero.description}
+            </p>
             <div className="hidden items-center gap-2 text-muted-foreground md:flex">
               <MapPin className="size-4 text-primary" aria-hidden="true" />
               <span className="technical-label">ITABIRA · MINAS GERAIS</span>
@@ -113,7 +123,10 @@ export function Hero() {
             className="mt-8"
           >
             <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <ContactLink source="hero" message="Olá! Quero começar a treinar na Meu Treino Diário.">
+              <ContactLink
+                source="hero"
+                message="Olá! Quero começar a treinar na Meu Treino Diário."
+              >
                 QUERO COMEÇAR A TREINAR
               </ContactLink>
               <Button asChild variant="outline" size="lg">

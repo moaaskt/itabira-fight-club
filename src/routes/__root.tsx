@@ -48,7 +48,9 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <p className="technical-label text-primary">MEU TREINO DIÁRIO</p>
-        <h1 className="editorial-title mt-5 text-4xl tracking-tight text-foreground">ESTA PÁGINA NÃO CARREGOU</h1>
+        <h1 className="editorial-title mt-5 text-4xl tracking-tight text-foreground">
+          ESTA PÁGINA NÃO CARREGOU
+        </h1>
         <p className="mt-4 text-sm leading-6 text-muted-foreground">
           Algo saiu do ritmo. Tente novamente ou volte ao início.
         </p>

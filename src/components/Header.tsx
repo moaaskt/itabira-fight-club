@@ -95,7 +95,9 @@ export function Header() {
       transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
       className={cn(
         "fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300",
-        scrolled || open ? "border-border bg-background/95 backdrop-blur-xl" : "border-transparent bg-background/20",
+        scrolled || open
+          ? "border-border bg-background/95 backdrop-blur-xl"
+          : "border-transparent bg-background/20",
       )}
     >
       <div className="section-shell flex h-[4.75rem] items-center justify-between gap-6 md:h-20">
@@ -157,7 +159,10 @@ export function Header() {
             transition={{ duration: 0.25 }}
             className="h-[calc(100svh-4.75rem)] border-t border-border bg-background md:h-[calc(100svh-5rem)] xl:hidden"
           >
-            <nav aria-label="Navegação móvel" className="section-shell flex h-full flex-col overflow-y-auto overscroll-contain pt-8 pb-[calc(2rem+env(safe-area-inset-bottom,0px))]">
+            <nav
+              aria-label="Navegação móvel"
+              className="section-shell flex h-full flex-col overflow-y-auto overscroll-contain pt-8 pb-[calc(2rem+env(safe-area-inset-bottom,0px))]"
+            >
               <div className="flex flex-col">
                 {navigation.map((item, index) => (
                   <motion.a
@@ -170,7 +175,10 @@ export function Header() {
                     className="group flex items-center justify-between border-b border-border py-4 font-display text-3xl uppercase tracking-wide text-foreground"
                   >
                     {item.label}
-                    <ArrowUpRight className="text-primary transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    <ArrowUpRight
+                      className="text-primary transition-transform group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </motion.a>
                 ))}
               </div>
@@ -182,7 +190,9 @@ export function Header() {
                 >
                   QUERO COMEÇAR A TREINAR
                 </ContactLink>
-                <p className="technical-label mt-6 text-center text-muted-foreground">ITABIRA · MINAS GERAIS</p>
+                <p className="technical-label mt-6 text-center text-muted-foreground">
+                  ITABIRA · MINAS GERAIS
+                </p>
               </div>
             </nav>
           </motion.div>

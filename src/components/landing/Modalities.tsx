@@ -9,8 +9,15 @@ import { TemporaryImage } from "../TemporaryImage";
 
 export function Modalities() {
   return (
-    <section id="modalidades" aria-labelledby="modalities-title" className="section-pad relative overflow-hidden">
-      <span className="text-outline editorial-title pointer-events-none absolute -right-4 top-16 hidden text-[13rem] leading-none opacity-40 xl:block" aria-hidden="true">
+    <section
+      id="modalidades"
+      aria-labelledby="modalities-title"
+      className="section-pad relative overflow-hidden"
+    >
+      <span
+        className="text-outline editorial-title pointer-events-none absolute -right-4 top-16 hidden text-[13rem] leading-none opacity-40 xl:block"
+        aria-hidden="true"
+      >
         LUTA
       </span>
       <div className="section-shell relative">
@@ -41,9 +48,15 @@ export function Modalities() {
                     height="1440"
                     loading="lazy"
                     wrapperClassName="clip-editorial aspect-[16/10] md:aspect-[16/9]"
-                    className={cn("transition-transform duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] pointer-fine:group-hover:scale-[1.025]", modality.position)}
+                    className={cn(
+                      "transition-transform duration-[250ms] ease-[cubic-bezier(0.22,1,0.36,1)] pointer-fine:group-hover:scale-[1.025]",
+                      modality.position,
+                    )}
                   />
-                  <span className="editorial-title absolute -bottom-5 right-4 text-7xl text-foreground/90 md:-bottom-8 md:right-8 md:text-9xl" aria-hidden="true">
+                  <span
+                    className="editorial-title absolute -bottom-5 right-4 text-7xl text-foreground/90 md:-bottom-8 md:right-8 md:text-9xl"
+                    aria-hidden="true"
+                  >
                     {modality.number}
                   </span>
                 </div>
@@ -55,7 +68,10 @@ export function Modalities() {
               >
                 <div className="lg:px-4">
                   <p className="technical-label mb-4 text-primary">{modality.kicker}</p>
-                  <h3 id={`${modality.id}-title`} className="editorial-title text-[clamp(3.25rem,6vw,6rem)]">
+                  <h3
+                    id={`${modality.id}-title`}
+                    className="editorial-title text-[clamp(3.25rem,6vw,6rem)]"
+                  >
                     {modality.name}
                   </h3>
                   <p className="mt-6 max-w-lg text-base leading-7 text-muted-foreground md:text-lg md:leading-8">

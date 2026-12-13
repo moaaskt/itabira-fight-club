@@ -11,10 +11,22 @@ export function ContactSection() {
   const backgroundImage = galleryItems[1]?.image;
 
   return (
-    <section id="contato" aria-labelledby="contact-title" className="relative overflow-hidden bg-background">
+    <section
+      id="contato"
+      aria-labelledby="contact-title"
+      className="relative overflow-hidden bg-background"
+    >
       <div className="absolute inset-0" aria-hidden="true">
         {backgroundImage && (
-          <img src={backgroundImage} alt="" loading="lazy" decoding="async" width="1472" height="1104" className="image-grade h-full w-full object-cover object-center opacity-30" />
+          <img
+            src={backgroundImage}
+            alt=""
+            loading="lazy"
+            decoding="async"
+            width="1472"
+            height="1104"
+            className="image-grade h-full w-full object-cover object-center opacity-30"
+          />
         )}
         <div className="absolute inset-0 bg-gradient-to-r from-background via-background/90 to-background/60" />
         <div className="absolute inset-0 bg-gradient-to-t from-background via-transparent to-background" />
@@ -27,7 +39,10 @@ export function ContactSection() {
             <span className="red-line" aria-hidden="true" />
             <p className="technical-label text-primary">SEU PRÓXIMO PASSO</p>
           </div>
-          <h2 id="contact-title" className="editorial-title max-w-6xl text-[clamp(4rem,9.5vw,10rem)]">
+          <h2
+            id="contact-title"
+            className="editorial-title max-w-6xl text-[clamp(4rem,9.5vw,10rem)]"
+          >
             Venha fazer parte do <span className="text-primary">nosso time.</span>
           </h2>
         </Reveal>
@@ -38,7 +53,10 @@ export function ContactSection() {
               Quer conhecer a academia ou consultar os horários? Fale com a nossa equipe.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <ContactLink source="final_contact" message="Olá! Quero começar a treinar na Meu Treino Diário.">
+              <ContactLink
+                source="final_contact"
+                message="Olá! Quero começar a treinar na Meu Treino Diário."
+              >
                 QUERO COMEÇAR A TREINAR
               </ContactLink>
               <Button asChild variant="outline" size="lg">
@@ -48,7 +66,8 @@ export function ContactSection() {
                   rel="noreferrer"
                   onClick={() => analytics.instagramClick("final_contact")}
                 >
-                  <Instagram aria-hidden="true" /> INSTAGRAM DA ESCOLA <ArrowUpRight aria-hidden="true" />
+                  <Instagram aria-hidden="true" /> INSTAGRAM DA ESCOLA{" "}
+                  <ArrowUpRight aria-hidden="true" />
                 </a>
               </Button>
             </div>
