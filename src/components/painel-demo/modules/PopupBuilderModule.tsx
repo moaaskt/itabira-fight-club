@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, Eye, ImagePlus, Monitor, Smartphone, Trash2, X } from "lucide-react";
+import {
+  AlertTriangle,
+  ExternalLink,
+  Eye,
+  ImagePlus,
+  Monitor,
+  Smartphone,
+  Trash2,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import {
@@ -33,12 +41,16 @@ import {
 } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Textarea } from "@/components/ui/textarea";
+import { PopupDisplayCard } from "@/components/painel-demo/PopupDisplayCard";
 import {
   deleteDemoImage,
   getDemoImage,
   saveDemoImage,
   type DemoPanelState,
   type DemoPopupConfig,
+  type DemoPopupImageAspectRatio,
+  type DemoPopupImageFit,
+  type DemoPopupImagePosition,
   type DemoPopupPosition,
   type DemoPopupStyle,
 } from "@/lib/demo-panel-storage";
@@ -58,9 +70,24 @@ const ACCENT_COLORS = [
 const POPUP_IMAGE_KEY = "popup-cover";
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
 
+const ASPECT_RATIO_OPTIONS: { value: DemoPopupImageAspectRatio; label: string }[] = [
+  { value: "16:9", label: "16:9 · Banner" },
+  { value: "4:3", label: "4:3 · Foto" },
+  { value: "1:1", label: "1:1 · Quadrada" },
+  { value: "4:5", label: "4:5 · Cartaz" },
+];
+
+const RECOMMENDED_DIMENSIONS = [
+  { label: "Banner (16:9)", value: "1200×675" },
+  { label: "Foto (4:3)", value: "1200×900" },
+  { label: "Cartaz (4:5)", value: "1080×1350" },
+  { label: "Quadrada (1:1)", value: "1080×1080" },
+];
+
 export function PopupBuilderModule({ state, onUpdateState }: PopupBuilderModuleProps) {
   const [draft, setDraft] = useState<DemoPopupConfig>(() => state.popup);
   const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [imageLoading, setImageLoading] = useState(false);
   const [previewModalOpen, setPreviewModalOpen] = useState(false);
   const [previewDevice, setPreviewDevice] = useState<"desktop" | "mobile">("desktop");
   const [confirmRemoveImage, setConfirmRemoveImage] = useState(false);
@@ -76,21 +103,28 @@ export function PopupBuilderModule({ state, onUpdateState }: PopupBuilderModuleP
 
     if (!draft.imageId) {
       setPreviewUrl(null);
+      setImageLoading(false);
       return;
     }
 
+    setImageLoading(true);
     getDemoImage(draft.imageId)
       .then((blob) => {
         if (!active) return;
         if (!blob) {
           setPreviewUrl(null);
+          setImageLoading(false);
           return;
         }
         objectUrl = URL.createObjectURL(blob);
         setPreviewUrl(objectUrl);
+        setImageLoading(false);
       })
       .catch(() => {
-        if (active) setPreviewUrl(null);
+        if (active) {
+          setPreviewUrl(null);
+          setImageLoading(false);
+        }
       });
 
     return () => {
@@ -178,56 +212,15 @@ export function PopupBuilderModule({ state, onUpdateState }: PopupBuilderModuleP
     window.open(`${normalizedBase}?demoPopup=1`, "_blank", "noopener,noreferrer");
   };
 
-  const renderPopupCard = (compact = false) => {
-    const isBanner = draft.styleVariant === "banner";
-    return (
-      <div
-        className={`relative overflow-hidden rounded-lg border border-border bg-card text-card-foreground shadow-2xl ${
-          isBanner ? "w-full max-w-md" : "w-full max-w-sm"
-        }`}
-      >
-        <div className="h-1.5 w-full" style={{ backgroundColor: draft.accentColor }} />
-        {previewUrl && (
-          <div className={compact ? "h-32 w-full overflow-hidden" : "h-40 w-full overflow-hidden"}>
-            <img
-              src={previewUrl}
-              alt={draft.title || "Imagem do comunicado"}
-              className="h-full w-full object-cover"
-            />
-          </div>
-        )}
-        <div className="space-y-3 p-4">
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="text-base font-semibold leading-snug text-foreground">
-              {draft.title || "Título do comunicado"}
-            </h3>
-            <span
-              className="inline-flex size-6 shrink-0 items-center justify-center rounded-md border border-border text-muted-foreground"
-              aria-hidden="true"
-            >
-              <X className="size-3.5" />
-            </span>
-          </div>
-          <p className="text-sm leading-relaxed text-muted-foreground">
-            {draft.message || "Escreva a mensagem do popup para visualizar aqui."}
-          </p>
-          {(draft.startDate || draft.endDate) && (
-            <p className="text-xs text-muted-foreground">
-              Período: {draft.startDate || "Início imediato"} até {draft.endDate || "Sem término"}
-            </p>
-          )}
-          <div className="pt-1">
-            <span
-              className="inline-flex items-center justify-center rounded-md px-4 py-2 text-xs font-semibold text-white"
-              style={{ backgroundColor: draft.accentColor }}
-            >
-              {draft.ctaLabel || "Saiba mais"}
-            </span>
-          </div>
-        </div>
-      </div>
-    );
-  };
+  const renderPopupPreview = (showSchedule = false) => (
+    <PopupDisplayCard
+      popup={draft}
+      imageUrl={previewUrl}
+      imageLoading={imageLoading}
+      badgeLabel={showSchedule ? undefined : "Prévia local"}
+      showSchedule={showSchedule}
+    />
+  );
 
   return (
     <div className="space-y-6">
@@ -401,35 +394,141 @@ export function PopupBuilderModule({ state, onUpdateState }: PopupBuilderModuleP
                 </div>
               </div>
 
-              <div className="space-y-2">
-                <Label>Imagem opcional (armazenada como Blob no IndexedDB)</Label>
-                <div className="flex flex-wrap items-center gap-2">
-                  <input
-                    ref={fileInputRef}
-                    type="file"
-                    accept="image/*"
-                    onChange={handleImageChange}
-                    className="hidden"
-                  />
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => fileInputRef.current?.click()}
-                  >
-                    <ImagePlus className="mr-2 size-4" aria-hidden="true" />
-                    {previewUrl ? "Trocar imagem" : "Enviar imagem"}
-                  </Button>
-                  {previewUrl && (
-                    <Button
-                      type="button"
-                      variant="outline"
-                      size="sm"
-                      onClick={() => setConfirmRemoveImage(true)}
+              <div className="space-y-4 rounded-md border border-border/80 bg-muted/20 p-3.5">
+                <div className="grid gap-4 md:grid-cols-12 md:items-start">
+                  <div className="space-y-2 md:col-span-6">
+                    <Label>Imagem opcional (armazenada como Blob no IndexedDB)</Label>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <input
+                        ref={fileInputRef}
+                        type="file"
+                        accept="image/*"
+                        onChange={handleImageChange}
+                        className="hidden"
+                      />
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={() => fileInputRef.current?.click()}
+                      >
+                        <ImagePlus className="mr-2 size-4" aria-hidden="true" />
+                        {previewUrl ? "Trocar imagem" : "Enviar imagem"}
+                      </Button>
+                      {previewUrl && (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setConfirmRemoveImage(true)}
+                        >
+                          <Trash2 className="mr-2 size-4 text-primary" aria-hidden="true" />
+                          Remover imagem
+                        </Button>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="space-y-1.5 rounded-md border border-border/70 bg-background/60 p-2.5 md:col-span-6">
+                    <p className="text-xs font-medium text-foreground">Dimensões sugeridas</p>
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
+                      {RECOMMENDED_DIMENSIONS.map((item) => (
+                        <div key={item.label} className="flex items-center justify-between gap-1">
+                          <span>{item.label}:</span>
+                          <span className="font-mono text-foreground/90">{item.value}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-3 border-t border-border/70 pt-3">
+                  <div>
+                    <p className="text-xs font-semibold text-foreground">Enquadramento da imagem</p>
+                    <p className="text-xs text-muted-foreground">
+                      Ajusta apenas a exibição na prévia e no popup. O arquivo original permanece
+                      intacto.
+                    </p>
+                  </div>
+
+                  <div className="grid gap-3 sm:grid-cols-12">
+                    <div className="space-y-1.5 sm:col-span-4">
+                      <Label htmlFor="popup-aspect-ratio">Proporção</Label>
+                      <Select
+                        value={draft.imageAspectRatio}
+                        onValueChange={(v) =>
+                          setDraft((p) => ({
+                            ...p,
+                            imageAspectRatio: v as DemoPopupImageAspectRatio,
+                          }))
+                        }
+                      >
+                        <SelectTrigger id="popup-aspect-ratio">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {ASPECT_RATIO_OPTIONS.map((opt) => (
+                            <SelectItem key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-1.5 sm:col-span-5">
+                      <Label htmlFor="popup-image-fit">Modo de exibição</Label>
+                      <Select
+                        value={draft.imageFit}
+                        onValueChange={(v) =>
+                          setDraft((p) => ({ ...p, imageFit: v as DemoPopupImageFit }))
+                        }
+                      >
+                        <SelectTrigger id="popup-image-fit">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="contain">Imagem inteira (contain)</SelectItem>
+                          <SelectItem value="cover">Preencher quadro (cover)</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    <div className="space-y-1.5 sm:col-span-3">
+                      <Label htmlFor="popup-image-position">Posição</Label>
+                      <Select
+                        value={draft.imagePosition}
+                        onValueChange={(v) =>
+                          setDraft((p) => ({
+                            ...p,
+                            imagePosition: v as DemoPopupImagePosition,
+                          }))
+                        }
+                      >
+                        <SelectTrigger id="popup-image-position">
+                          <SelectValue />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="center">Centro</SelectItem>
+                          <SelectItem value="top">Topo</SelectItem>
+                          <SelectItem value="bottom">Inferior</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    </div>
+                  </div>
+
+                  {draft.imageFit === "cover" && (
+                    <div
+                      role="status"
+                      className="flex items-start gap-2 rounded-md border border-amber-500/35 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-300"
                     >
-                      <Trash2 className="mr-2 size-4 text-primary" aria-hidden="true" />
-                      Remover imagem
-                    </Button>
+                      <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden="true" />
+                      <span>
+                        O modo <strong>cover</strong> preenche todo o quadro e pode cortar bordas ou
+                        textos em cartazes. Use <strong>contain</strong> para exibir a arte
+                        completa.
+                      </span>
+                    </div>
                   )}
                 </div>
               </div>
@@ -449,11 +548,12 @@ export function PopupBuilderModule({ state, onUpdateState }: PopupBuilderModuleP
             <CardDescription>
               Atualização instantânea (
               {draft.position === "center" ? "Centralizado" : "Canto inferior"} ·{" "}
-              {draft.styleVariant === "card" ? "Card" : "Banner"}).
+              {draft.styleVariant === "card" ? "Card" : "Banner"} · {draft.imageAspectRatio} ·{" "}
+              {draft.imageFit}).
             </CardDescription>
           </CardHeader>
-          <CardContent className="flex min-h-[20rem] items-center justify-center rounded-md border border-border bg-neutral-950/90 p-6">
-            {renderPopupCard(true)}
+          <CardContent className="flex min-h-[20rem] items-center justify-center rounded-md border border-border bg-neutral-950/90 p-4 sm:p-6">
+            {renderPopupPreview(true)}
           </CardContent>
         </Card>
       </div>
@@ -493,10 +593,10 @@ export function PopupBuilderModule({ state, onUpdateState }: PopupBuilderModuleP
             </div>
           </DialogHeader>
 
-          <div className="flex justify-center rounded-lg border border-border bg-muted/40 p-4">
+          <div className="flex justify-center overflow-x-hidden rounded-lg border border-border bg-muted/40 p-3 sm:p-4">
             <div
-              className={`relative flex min-h-[26rem] flex-col overflow-hidden rounded-md border border-border bg-[#090909] p-5 text-[#F5F3EF] transition-all ${
-                previewDevice === "mobile" ? "w-[340px]" : "w-full"
+              className={`relative flex min-h-[28rem] flex-col overflow-hidden rounded-md border border-border bg-[#090909] p-4 pt-12 text-[#F5F3EF] transition-[width] duration-200 ease-out motion-reduce:transition-none sm:p-5 sm:pt-14 ${
+                previewDevice === "mobile" ? "w-[360px] max-w-full" : "w-full"
               } ${
                 draft.position === "bottom-right"
                   ? "items-end justify-end"
@@ -508,7 +608,9 @@ export function PopupBuilderModule({ state, onUpdateState }: PopupBuilderModuleP
                   Meu Treino Diário · Itabira MG (Simulação)
                 </p>
               </div>
-              <div className="relative z-10 w-full max-w-sm">{renderPopupCard()}</div>
+              <div className="relative z-10 flex w-full justify-center">
+                {renderPopupPreview(false)}
+              </div>
             </div>
           </div>
         </DialogContent>

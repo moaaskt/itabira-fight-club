@@ -16,6 +16,9 @@ export type DemoNotice = {
 
 export type DemoPopupPosition = "center" | "bottom-right";
 export type DemoPopupStyle = "card" | "banner";
+export type DemoPopupImageAspectRatio = "16:9" | "4:3" | "1:1" | "4:5";
+export type DemoPopupImageFit = "contain" | "cover";
+export type DemoPopupImagePosition = "center" | "top" | "bottom";
 
 export type DemoPopupConfig = {
   enabled: boolean;
@@ -29,6 +32,9 @@ export type DemoPopupConfig = {
   startDate: string;
   endDate: string;
   imageId: string | null;
+  imageAspectRatio: DemoPopupImageAspectRatio;
+  imageFit: DemoPopupImageFit;
+  imagePosition: DemoPopupImagePosition;
 };
 
 export type DemoEventStatus = "Planejado" | "Confirmado" | "Concluído";
@@ -131,6 +137,9 @@ export function createInitialDemoState(): DemoPanelState {
       startDate: "",
       endDate: "",
       imageId: null,
+      imageAspectRatio: "16:9",
+      imageFit: "contain",
+      imagePosition: "center",
     },
     events: [
       {
@@ -181,13 +190,34 @@ export function loadDemoPanelState(): DemoPanelState {
       return createInitialDemoState();
     }
     const defaults = createInitialDemoState();
+    const rawPopup: Partial<DemoPopupConfig> = parsed.popup ?? {};
+    const validAspectRatios: readonly DemoPopupImageAspectRatio[] = ["16:9", "4:3", "1:1", "4:5"];
+    const validFits: readonly DemoPopupImageFit[] = ["contain", "cover"];
+    const validPositions: readonly DemoPopupImagePosition[] = ["center", "top", "bottom"];
+
+    const normalizedPopup: DemoPopupConfig = {
+      ...defaults.popup,
+      ...rawPopup,
+      imageAspectRatio: validAspectRatios.includes(
+        rawPopup.imageAspectRatio as DemoPopupImageAspectRatio,
+      )
+        ? (rawPopup.imageAspectRatio as DemoPopupImageAspectRatio)
+        : defaults.popup.imageAspectRatio,
+      imageFit: validFits.includes(rawPopup.imageFit as DemoPopupImageFit)
+        ? (rawPopup.imageFit as DemoPopupImageFit)
+        : defaults.popup.imageFit,
+      imagePosition: validPositions.includes(rawPopup.imagePosition as DemoPopupImagePosition)
+        ? (rawPopup.imagePosition as DemoPopupImagePosition)
+        : defaults.popup.imagePosition,
+    };
+
     return {
       ...defaults,
       ...parsed,
       gallery: Array.isArray(parsed.gallery)
         ? parsed.gallery.filter((album) => album && Array.isArray(album.imageIds))
         : defaults.gallery,
-      popup: { ...defaults.popup, ...(parsed.popup ?? {}) },
+      popup: normalizedPopup,
       settings: {
         ...defaults.settings,
         ...(parsed.settings ?? {}),
