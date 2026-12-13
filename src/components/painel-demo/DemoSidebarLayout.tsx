@@ -26,9 +26,11 @@ import type { DemoPanelState } from "@/lib/demo-panel-storage";
 import { DEMO_SECTIONS, SECTION_META, type DemoSectionId } from "./demo-sections";
 import { DashboardModule } from "./modules/DashboardModule";
 import { EventsModule } from "./modules/EventsModule";
+import { GalleryModule } from "./modules/GalleryModule";
 import { GraduationsModule } from "./modules/GraduationsModule";
 import { NoticesModule } from "./modules/NoticesModule";
 import { PopupBuilderModule } from "./modules/PopupBuilderModule";
+import { SettingsModule } from "./modules/SettingsModule";
 
 type DemoSidebarLayoutProps = {
   activeSection: DemoSectionId;
@@ -62,8 +64,12 @@ export function DemoSidebarLayout({
         return <PopupBuilderModule state={state} onUpdateState={onUpdateState} />;
       case "eventos":
         return <EventsModule state={state} onUpdateState={onUpdateState} />;
+      case "galeria":
+        return <GalleryModule state={state} onUpdateState={onUpdateState} />;
       case "graduacoes":
         return <GraduationsModule state={state} onUpdateState={onUpdateState} />;
+      case "configuracoes":
+        return <SettingsModule state={state} onUpdateState={onUpdateState} />;
       default:
         return (
           <Card className="border-border bg-card">

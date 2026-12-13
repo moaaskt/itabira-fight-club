@@ -43,10 +43,23 @@ export type DemoEvent = {
   description: string;
 };
 
-export type DemoGalleryItemMeta = {
+export const DEMO_GALLERY_CATEGORIES = [
+  "Inauguração",
+  "Reinauguração",
+  "Graduação",
+  "Campeonato",
+  "Outros",
+] as const;
+
+export type DemoGalleryCategory = (typeof DEMO_GALLERY_CATEGORIES)[number];
+
+export type DemoGalleryAlbum = {
   id: string;
-  title: string;
-  category: string;
+  name: string;
+  description: string;
+  category: DemoGalleryCategory;
+  eventDate: string;
+  imageIds: string[];
   createdAt: string;
 };
 
@@ -60,9 +73,14 @@ export type DemoGraduation = {
 
 export type DemoSettings = {
   schoolName: string;
+  phoneDisplay: string;
   whatsappDisplay: string;
   addressDisplay: string;
   highlightMessage: string;
+  preferences: {
+    defaultSection: string;
+    showRecentActivity: boolean;
+  };
 };
 
 export type DemoPanelState = {
@@ -71,7 +89,7 @@ export type DemoPanelState = {
   notices: DemoNotice[];
   popup: DemoPopupConfig;
   events: DemoEvent[];
-  gallery: DemoGalleryItemMeta[];
+  gallery: DemoGalleryAlbum[];
   graduations: DemoGraduation[];
   settings: DemoSettings;
 };
@@ -139,9 +157,14 @@ export function createInitialDemoState(): DemoPanelState {
     ],
     settings: {
       schoolName: "Escola de Lutas Meu Treino Diário",
+      phoneDisplay: "(31) 3000-0000 (Demonstração)",
       whatsappDisplay: "(31) 90000-0000 (Demonstração)",
       addressDisplay: "Rua Sergipe, 131, Bairro Amazonas, Itabira - MG",
       highlightMessage: "Venha fazer parte do nosso time.",
+      preferences: {
+        defaultSection: "dashboard",
+        showRecentActivity: true,
+      },
     },
   };
 }
@@ -161,8 +184,18 @@ export function loadDemoPanelState(): DemoPanelState {
     return {
       ...defaults,
       ...parsed,
+      gallery: Array.isArray(parsed.gallery)
+        ? parsed.gallery.filter((album) => album && Array.isArray(album.imageIds))
+        : defaults.gallery,
       popup: { ...defaults.popup, ...(parsed.popup ?? {}) },
-      settings: { ...defaults.settings, ...(parsed.settings ?? {}) },
+      settings: {
+        ...defaults.settings,
+        ...(parsed.settings ?? {}),
+        preferences: {
+          ...defaults.settings.preferences,
+          ...(parsed.settings?.preferences ?? {}),
+        },
+      },
     };
   } catch {
     return createInitialDemoState();
