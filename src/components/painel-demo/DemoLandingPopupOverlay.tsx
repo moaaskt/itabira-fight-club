@@ -17,7 +17,7 @@ export function DemoLandingPopupOverlay() {
   const [imageLoading, setImageLoading] = useState(false);
 
   useEffect(() => {
-    if (!import.meta.env.DEV || typeof window === "undefined") return;
+    if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     if (params.get("demoPopup") !== "1") return;
 
@@ -75,7 +75,7 @@ export function DemoLandingPopupOverlay() {
     };
   }, [visible, popup?.imageId]);
 
-  if (!import.meta.env.DEV || !visible || !popup) return null;
+  if (!visible || !popup) return null;
 
   const isBottomRight = popup.position === "bottom-right";
 
@@ -94,7 +94,7 @@ export function DemoLandingPopupOverlay() {
         popup={popup}
         imageUrl={imageUrl}
         imageLoading={imageLoading}
-        badgeLabel="Prévia local (DEV)"
+        badgeLabel="Prévia"
         interactive
         onClose={() => setVisible(false)}
       />

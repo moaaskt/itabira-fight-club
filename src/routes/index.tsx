@@ -28,7 +28,7 @@ function LandingRouteComponent() {
   return (
     <>
       <LandingPage />
-      {import.meta.env.DEV ? <DemoLandingPopupOverlay /> : null}
+      <DemoLandingPopupOverlay />
     </>
   );
 }
