@@ -209,7 +209,9 @@ export function PopupBuilderModule({ state, onUpdateState }: PopupBuilderModuleP
     }
     const base = import.meta.env.BASE_URL || "/";
     const normalizedBase = base.endsWith("/") ? base : `${base}/`;
-    window.open(`${normalizedBase}?demoPopup=1`, "_blank", "noopener,noreferrer");
+    const targetUrl = new URL(normalizedBase, window.location.origin);
+    targetUrl.searchParams.set("demoPopup", "1");
+    window.open(targetUrl.toString(), "_blank", "noopener,noreferrer");
   };
 
   const renderPopupPreview = (showSchedule = false) => (
@@ -256,17 +258,15 @@ export function PopupBuilderModule({ state, onUpdateState }: PopupBuilderModuleP
             <Eye className="mr-2 size-4 shrink-0" aria-hidden="true" />
             Visualizar prévia
           </Button>
-          {import.meta.env.DEV && (
-            <Button
-              type="button"
-              variant="default"
-              onClick={handleOpenOnSite}
-              className="min-h-10 w-full justify-center whitespace-nowrap sm:min-h-9 sm:w-auto"
-            >
-              <ExternalLink className="mr-2 size-4 shrink-0" aria-hidden="true" />
-              Visualizar no site
-            </Button>
-          )}
+          <Button
+            type="button"
+            variant="default"
+            onClick={handleOpenOnSite}
+            className="min-h-10 w-full justify-center whitespace-nowrap sm:min-h-9 sm:w-auto"
+          >
+            <ExternalLink className="mr-2 size-4 shrink-0" aria-hidden="true" />
+            Visualizar no site
+          </Button>
         </div>
       </div>
 
