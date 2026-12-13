@@ -1,4 +1,4 @@
-import { LogOut } from "lucide-react";
+import { LogOut, Moon, Sun } from "lucide-react";
 
 import { BrandLogo } from "@/components/BrandLogo";
 import { Badge } from "@/components/ui/badge";
@@ -32,6 +32,8 @@ import { NoticesModule } from "./modules/NoticesModule";
 type DemoSidebarLayoutProps = {
   activeSection: DemoSectionId;
   state: DemoPanelState;
+  theme: "dark" | "light";
+  onToggleTheme: () => void;
   onSelectSection: (section: DemoSectionId) => void;
   onUpdateState: (updater: (prev: DemoPanelState) => DemoPanelState) => boolean;
   onExitDemo: () => void;
@@ -40,11 +42,14 @@ type DemoSidebarLayoutProps = {
 export function DemoSidebarLayout({
   activeSection,
   state,
+  theme,
+  onToggleTheme,
   onSelectSection,
   onUpdateState,
   onExitDemo,
 }: DemoSidebarLayoutProps) {
   const currentMeta = SECTION_META[activeSection];
+  const themeClass = theme === "light" ? "crm-theme-light" : "crm-theme-dark";
 
   const renderSection = () => {
     switch (activeSection) {
@@ -60,8 +65,10 @@ export function DemoSidebarLayout({
         return (
           <Card className="border-border bg-card">
             <CardHeader>
-              <p className="technical-label text-primary">MÓDULO EM PREPARAÇÃO</p>
-              <CardTitle className="font-display text-2xl uppercase">{currentMeta.label}</CardTitle>
+              <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+                Módulo em preparação
+              </p>
+              <CardTitle className="text-lg font-semibold">{currentMeta.label}</CardTitle>
               <CardDescription>{currentMeta.description}</CardDescription>
             </CardHeader>
             <CardContent>
@@ -75,92 +82,112 @@ export function DemoSidebarLayout({
   };
 
   return (
-    <SidebarProvider>
-      <Sidebar variant="inset" className="border-r border-border bg-ink">
-        <SidebarHeader className="border-b border-border px-4 py-4">
-          <div className="flex items-center gap-3">
-            <BrandLogo className="h-10 md:h-10" />
-            <div className="min-w-0">
-              <p className="truncate font-display text-sm uppercase tracking-wider text-foreground">
-                Meu Treino Diário
-              </p>
-              <p className="text-[0.68rem] uppercase tracking-[0.16em] text-primary">Painel Demo</p>
+    <div className={`${themeClass} min-h-screen bg-background font-sans text-foreground`}>
+      <SidebarProvider>
+        <Sidebar variant="inset" className="border-r border-border bg-sidebar">
+          <SidebarHeader className="border-b border-border px-4 py-3.5">
+            <div className="flex items-center gap-3">
+              <BrandLogo className="h-10 md:h-10" />
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold tracking-tight text-sidebar-foreground">
+                  Meu Treino Diário
+                </p>
+                <p className="text-xs font-medium text-primary">Painel CRM · Demo</p>
+              </div>
             </div>
-          </div>
-        </SidebarHeader>
+          </SidebarHeader>
 
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Gestão do Site</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {DEMO_SECTIONS.map((sectionId) => {
-                  const meta = SECTION_META[sectionId];
-                  const Icon = meta.icon;
-                  const isActive = activeSection === sectionId;
-                  return (
-                    <SidebarMenuItem key={sectionId}>
-                      <SidebarMenuButton
-                        isActive={isActive}
-                        onClick={() => onSelectSection(sectionId)}
-                        tooltip={meta.label}
-                      >
-                        <Icon className="size-4" aria-hidden="true" />
-                        <span>{meta.label}</span>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  );
-                })}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-        </SidebarContent>
+          <SidebarContent>
+            <SidebarGroup>
+              <SidebarGroupLabel>Gestão do Site</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {DEMO_SECTIONS.map((sectionId) => {
+                    const meta = SECTION_META[sectionId];
+                    const Icon = meta.icon;
+                    const isActive = activeSection === sectionId;
+                    return (
+                      <SidebarMenuItem key={sectionId}>
+                        <SidebarMenuButton
+                          isActive={isActive}
+                          onClick={() => onSelectSection(sectionId)}
+                          tooltip={meta.label}
+                        >
+                          <Icon className="size-4" aria-hidden="true" />
+                          <span>{meta.label}</span>
+                        </SidebarMenuButton>
+                      </SidebarMenuItem>
+                    );
+                  })}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          </SidebarContent>
 
-        <SidebarFooter className="border-t border-border p-3">
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={onExitDemo}
-            className="w-full justify-start"
-          >
-            <LogOut className="mr-2 size-4" aria-hidden="true" />
-            Sair da demonstração
-          </Button>
-        </SidebarFooter>
-      </Sidebar>
-
-      <SidebarInset className="bg-background text-foreground">
-        <header className="flex h-16 shrink-0 items-center justify-between gap-4 border-b border-border px-4 md:px-6">
-          <div className="flex items-center gap-3">
-            <SidebarTrigger />
-            <Separator orientation="vertical" className="h-5" />
-            <h1 className="font-display text-xl uppercase tracking-wide md:text-2xl">
-              {currentMeta.label}
-            </h1>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <Badge variant="outline" className="border-primary/40 text-primary">
-              Modo Demonstração
-            </Badge>
+          <SidebarFooter className="border-t border-border p-3">
             <Button
               type="button"
-              variant="ghost"
+              variant="outline"
               size="sm"
               onClick={onExitDemo}
-              className="hidden sm:inline-flex"
+              className="w-full justify-start"
             >
-              <LogOut className="mr-1.5 size-4" aria-hidden="true" />
-              Sair
+              <LogOut className="mr-2 size-4" aria-hidden="true" />
+              Sair da demonstração
             </Button>
-          </div>
-        </header>
+          </SidebarFooter>
+        </Sidebar>
 
-        <div className="flex-1 p-4 md:p-6">{renderSection()}</div>
-      </SidebarInset>
+        <SidebarInset className="bg-background text-foreground">
+          <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-card/60 px-4 backdrop-blur-sm md:px-6">
+            <div className="flex items-center gap-3">
+              <SidebarTrigger />
+              <Separator orientation="vertical" className="h-5" />
+              <h1 className="text-base font-semibold tracking-tight md:text-lg">
+                {currentMeta.label}
+              </h1>
+            </div>
 
-      <Toaster richColors position="bottom-right" />
-    </SidebarProvider>
+            <div className="flex items-center gap-2">
+              <Badge
+                variant="outline"
+                className="hidden border-primary/40 text-primary sm:inline-flex"
+              >
+                Modo Demonstração
+              </Badge>
+              <Button
+                type="button"
+                variant="outline"
+                size="icon"
+                onClick={onToggleTheme}
+                aria-label={theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"}
+                title={theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"}
+                className="size-8"
+              >
+                {theme === "dark" ? (
+                  <Sun className="size-4" aria-hidden="true" />
+                ) : (
+                  <Moon className="size-4" aria-hidden="true" />
+                )}
+              </Button>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={onExitDemo}
+                className="hidden sm:inline-flex"
+              >
+                <LogOut className="mr-1.5 size-4" aria-hidden="true" />
+                Sair
+              </Button>
+            </div>
+          </header>
+
+          <div className="flex-1 p-4 md:p-6">{renderSection()}</div>
+        </SidebarInset>
+
+        <Toaster richColors theme={theme} position="bottom-right" />
+      </SidebarProvider>
+    </div>
   );
 }

@@ -40,7 +40,9 @@ export function DashboardModule({ state }: DashboardModuleProps) {
   return (
     <div className="space-y-6">
       <div>
-        <p className="technical-label text-primary">RESUMO DEMONSTRATIVO</p>
+        <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+          RESUMO DEMONSTRATIVO
+        </p>
         <p className="mt-1 text-sm text-muted-foreground">
           Indicadores calculados em tempo real a partir dos dados salvos no navegador.
         </p>
@@ -53,7 +55,7 @@ export function DashboardModule({ state }: DashboardModuleProps) {
             <Bell className="size-4 text-primary" aria-hidden="true" />
           </CardHeader>
           <CardContent>
-            <p className="font-display text-3xl">{activeNotices}</p>
+            <p className="text-2xl font-bold tabular-nums tracking-tight">{activeNotices}</p>
             <p className="mt-1 text-xs text-muted-foreground">
               de {state.notices.length} cadastrados
             </p>
@@ -66,7 +68,7 @@ export function DashboardModule({ state }: DashboardModuleProps) {
             <Calendar className="size-4 text-primary" aria-hidden="true" />
           </CardHeader>
           <CardContent>
-            <p className="font-display text-3xl">{state.events.length}</p>
+            <p className="text-2xl font-bold tabular-nums tracking-tight">{state.events.length}</p>
             <p className="mt-1 text-xs text-muted-foreground">registros salvos</p>
           </CardContent>
         </Card>
@@ -77,7 +79,9 @@ export function DashboardModule({ state }: DashboardModuleProps) {
             <Award className="size-4 text-primary" aria-hidden="true" />
           </CardHeader>
           <CardContent>
-            <p className="font-display text-3xl">{state.graduations.length}</p>
+            <p className="text-2xl font-bold tabular-nums tracking-tight">
+              {state.graduations.length}
+            </p>
             <p className="mt-1 text-xs text-muted-foreground">registros de faixa</p>
           </CardContent>
         </Card>
@@ -88,7 +92,9 @@ export function DashboardModule({ state }: DashboardModuleProps) {
             <MessageSquare className="size-4 text-primary" aria-hidden="true" />
           </CardHeader>
           <CardContent>
-            <p className="font-display text-3xl">{state.popup.enabled ? "ATIVO" : "INATIVO"}</p>
+            <p className="text-2xl font-bold tabular-nums tracking-tight">
+              {state.popup.enabled ? "ATIVO" : "INATIVO"}
+            </p>
             <p className="mt-1 truncate text-xs text-muted-foreground">{state.popup.title}</p>
           </CardContent>
         </Card>
@@ -97,7 +103,7 @@ export function DashboardModule({ state }: DashboardModuleProps) {
       <div className="grid gap-6 lg:grid-cols-2">
         <Card>
           <CardHeader>
-            <CardTitle className="font-display text-xl uppercase">Atividades recentes</CardTitle>
+            <CardTitle className="text-base font-semibold">Atividades recentes</CardTitle>
             <CardDescription>Últimos registros salvos nos módulos de conteúdo.</CardDescription>
           </CardHeader>
           <CardContent>
@@ -128,7 +134,7 @@ export function DashboardModule({ state }: DashboardModuleProps) {
 
         <Card>
           <CardHeader>
-            <CardTitle className="font-display text-xl uppercase">Resumo da academia</CardTitle>
+            <CardTitle className="text-base font-semibold">Resumo da academia</CardTitle>
             <CardDescription>Dados institucionais configurados na demonstração.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-3 text-sm">

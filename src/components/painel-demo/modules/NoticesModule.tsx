@@ -128,7 +128,7 @@ export function NoticesModule({ state, onUpdateState }: NoticesModuleProps) {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="technical-label text-primary">COMUNICADOS</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary">COMUNICADOS</p>
           <p className="mt-1 text-sm text-muted-foreground">
             Gerencie avisos exibidos para alunos e responsáveis.
           </p>
@@ -142,9 +142,7 @@ export function NoticesModule({ state, onUpdateState }: NoticesModuleProps) {
       {state.notices.length === 0 ? (
         <Card>
           <CardHeader>
-            <CardTitle className="font-display text-xl uppercase">
-              Nenhum aviso cadastrado
-            </CardTitle>
+            <CardTitle className="text-base font-semibold">Nenhum aviso cadastrado</CardTitle>
             <CardDescription>
               Clique em &ldquo;Novo aviso&rdquo; para criar o primeiro comunicado.
             </CardDescription>
@@ -163,7 +161,7 @@ export function NoticesModule({ state, onUpdateState }: NoticesModuleProps) {
                     </Badge>
                     <span className="text-xs text-muted-foreground">{notice.createdAt}</span>
                   </div>
-                  <CardTitle className="font-display text-xl uppercase">{notice.title}</CardTitle>
+                  <CardTitle className="text-base font-semibold">{notice.title}</CardTitle>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -198,7 +196,7 @@ export function NoticesModule({ state, onUpdateState }: NoticesModuleProps) {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="font-display text-2xl uppercase">
+            <DialogTitle className="text-lg font-semibold">
               {editingId ? "Editar aviso" : "Novo aviso"}
             </DialogTitle>
             <DialogDescription>

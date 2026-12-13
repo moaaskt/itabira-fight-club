@@ -125,7 +125,9 @@ export function GraduationsModule({ state, onUpdateState }: GraduationsModulePro
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="technical-label text-primary">EVOLUÇÃO E FAIXAS</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+            EVOLUÇÃO E FAIXAS
+          </p>
           <p className="mt-1 text-sm text-muted-foreground">
             Registros fictícios de graduações por modalidade, sem dados pessoais de alunos.
           </p>
@@ -139,9 +141,7 @@ export function GraduationsModule({ state, onUpdateState }: GraduationsModulePro
       {state.graduations.length === 0 ? (
         <Card>
           <CardHeader>
-            <CardTitle className="font-display text-xl uppercase">
-              Nenhuma graduação registrada
-            </CardTitle>
+            <CardTitle className="text-base font-semibold">Nenhuma graduação registrada</CardTitle>
             <CardDescription>
               Adicione um registro demonstrativo de graduação ou faixa.
             </CardDescription>
@@ -157,7 +157,7 @@ export function GraduationsModule({ state, onUpdateState }: GraduationsModulePro
                     <Badge variant="outline">{grad.modality}</Badge>
                     <span className="text-xs text-muted-foreground">{grad.date}</span>
                   </div>
-                  <CardTitle className="font-display text-xl uppercase">{grad.rank}</CardTitle>
+                  <CardTitle className="text-base font-semibold">{grad.rank}</CardTitle>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -187,7 +187,7 @@ export function GraduationsModule({ state, onUpdateState }: GraduationsModulePro
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="font-display text-2xl uppercase">
+            <DialogTitle className="text-lg font-semibold">
               {editingId ? "Editar graduação" : "Nova graduação"}
             </DialogTitle>
             <DialogDescription>

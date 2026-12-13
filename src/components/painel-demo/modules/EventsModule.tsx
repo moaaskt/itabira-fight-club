@@ -138,7 +138,9 @@ export function EventsModule({ state, onUpdateState }: EventsModuleProps) {
     <div className="space-y-6">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="technical-label text-primary">AGENDA DA ESCOLA</p>
+          <p className="text-xs font-semibold uppercase tracking-wider text-primary">
+            AGENDA DA ESCOLA
+          </p>
           <p className="mt-1 text-sm text-muted-foreground">
             Cadastre seminários, aulões e campeonatos demonstrativos.
           </p>
@@ -152,9 +154,7 @@ export function EventsModule({ state, onUpdateState }: EventsModuleProps) {
       {state.events.length === 0 ? (
         <Card>
           <CardHeader>
-            <CardTitle className="font-display text-xl uppercase">
-              Nenhum evento cadastrado
-            </CardTitle>
+            <CardTitle className="text-base font-semibold">Nenhum evento cadastrado</CardTitle>
             <CardDescription>
               Adicione um evento para montar a agenda demonstrativa.
             </CardDescription>
@@ -173,9 +173,7 @@ export function EventsModule({ state, onUpdateState }: EventsModuleProps) {
                     </Badge>
                     <span className="text-xs text-muted-foreground">{eventItem.date}</span>
                   </div>
-                  <CardTitle className="font-display text-xl uppercase">
-                    {eventItem.title}
-                  </CardTitle>
+                  <CardTitle className="text-base font-semibold">{eventItem.title}</CardTitle>
                 </div>
 
                 <div className="flex items-center gap-2">
@@ -210,7 +208,7 @@ export function EventsModule({ state, onUpdateState }: EventsModuleProps) {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle className="font-display text-2xl uppercase">
+            <DialogTitle className="text-lg font-semibold">
               {editingId ? "Editar evento" : "Novo evento"}
             </DialogTitle>
             <DialogDescription>
