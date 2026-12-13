@@ -11,7 +11,10 @@ export function ScheduleSection() {
       aria-labelledby="schedule-title"
       className="section-pad relative overflow-hidden border-t border-border bg-ink"
     >
-      <div className="technical-grid pointer-events-none absolute inset-0 opacity-25" aria-hidden="true" />
+      <div
+        className="technical-grid pointer-events-none absolute inset-0 opacity-25"
+        aria-hidden="true"
+      />
       <span
         className="text-outline editorial-title pointer-events-none absolute -bottom-10 right-0 hidden text-[13rem] leading-none opacity-30 xl:block"
         aria-hidden="true"
@@ -27,7 +30,10 @@ export function ScheduleSection() {
               <p className="technical-label text-primary">{schedule.eyebrow}</p>
             </div>
 
-            <h2 id="schedule-title" className="editorial-title text-[clamp(2.75rem,5.2vw,5rem)] leading-[1.16] text-foreground">
+            <h2
+              id="schedule-title"
+              className="editorial-title text-[clamp(2.75rem,5.2vw,5rem)] leading-[1.16] text-foreground"
+            >
               <span className="block">{schedule.titleLineOne}</span>
               <span className="block text-primary">{schedule.titleHighlight}</span>
               <span className="block">{schedule.titleLineThree}</span>
@@ -67,11 +73,17 @@ export function ScheduleSection() {
                   <header className="flex items-start justify-between gap-4 border-b border-border px-4 py-5 sm:px-6">
                     <div>
                       <p className="technical-label text-primary">{group.shortLabel}</p>
-                      <h3 id={`schedule-group-${group.id}`} className="editorial-title mt-2 text-3xl text-foreground sm:text-4xl">
+                      <h3
+                        id={`schedule-group-${group.id}`}
+                        className="editorial-title mt-2 text-3xl text-foreground sm:text-4xl"
+                      >
                         {group.days}
                       </h3>
                     </div>
-                    <span className="editorial-title shrink-0 text-3xl text-foreground/20 sm:text-4xl" aria-hidden="true">
+                    <span
+                      className="editorial-title shrink-0 text-3xl text-foreground/20 sm:text-4xl"
+                      aria-hidden="true"
+                    >
                       {group.index}
                     </span>
                   </header>

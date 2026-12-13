@@ -31,7 +31,8 @@ export function Reveal({ children, className, delay = 0, direction = "up" }: Rev
 
       ensureScrollTrigger();
       const isMobile = window.matchMedia("(max-width: 767px)").matches;
-      const x = !isMobile && direction === "left" ? -24 : !isMobile && direction === "right" ? 24 : 0;
+      const x =
+        !isMobile && direction === "left" ? -24 : !isMobile && direction === "right" ? 24 : 0;
       const y = direction === "up" || isMobile ? 24 : 0;
 
       const rect = element.getBoundingClientRect();

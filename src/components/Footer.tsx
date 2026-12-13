@@ -11,7 +11,11 @@ export function Footer() {
       <div className="section-shell py-12 md:py-16">
         <div className="grid gap-10 border-b border-border pb-12 md:grid-cols-2 lg:grid-cols-4">
           <div className="lg:col-span-2">
-            <a href="#inicio" aria-label="Meu Treino Diário — início" className="inline-flex items-center">
+            <a
+              href="#inicio"
+              aria-label="Meu Treino Diário — início"
+              className="inline-flex items-center"
+            >
               <BrandLogo className="h-24 md:h-28" />
             </a>
             <p className="mt-6 max-w-sm text-sm leading-6 text-muted-foreground">
@@ -22,7 +26,10 @@ export function Footer() {
 
           <div>
             <h2 className="technical-label text-foreground">NAVEGAÇÃO</h2>
-            <nav aria-label="Navegação do rodapé" className="mt-5 flex flex-col items-start gap-1 md:gap-3">
+            <nav
+              aria-label="Navegação do rodapé"
+              className="mt-5 flex flex-col items-start gap-1 md:gap-3"
+            >
               {navigation.map((item) => (
                 <a
                   key={item.href}
@@ -55,7 +62,11 @@ export function Footer() {
             >
               <MapPin className="mt-1 size-4 shrink-0 text-primary" aria-hidden="true" />
               <span>
-                {siteConfig.address.street}<br />{siteConfig.address.neighborhood}<br />{siteConfig.address.city} — {siteConfig.address.state}
+                {siteConfig.address.street}
+                <br />
+                {siteConfig.address.neighborhood}
+                <br />
+                {siteConfig.address.city} — {siteConfig.address.state}
               </span>
             </a>
             <p className="technical-label mt-4 text-primary">LOCALIZAÇÃO ATUAL</p>
