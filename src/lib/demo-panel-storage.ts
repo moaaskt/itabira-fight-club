@@ -14,11 +14,21 @@ export type DemoNotice = {
   createdAt: string;
 };
 
+export type DemoPopupPosition = "center" | "bottom-right";
+export type DemoPopupStyle = "card" | "banner";
+
 export type DemoPopupConfig = {
   enabled: boolean;
   title: string;
   message: string;
   ctaLabel: string;
+  ctaUrl: string;
+  accentColor: string;
+  position: DemoPopupPosition;
+  styleVariant: DemoPopupStyle;
+  startDate: string;
+  endDate: string;
+  imageId: string | null;
 };
 
 export type DemoEventStatus = "Planejado" | "Confirmado" | "Concluído";
@@ -96,6 +106,13 @@ export function createInitialDemoState(): DemoPanelState {
       message:
         "Participe do próximo treino aberto na Meu Treino Diário. Consulte a equipe para confirmar sua vaga.",
       ctaLabel: "Falar com a equipe",
+      ctaUrl: "#horarios",
+      accentColor: "#E3262E",
+      position: "center",
+      styleVariant: "card",
+      startDate: "",
+      endDate: "",
+      imageId: null,
     },
     events: [
       {

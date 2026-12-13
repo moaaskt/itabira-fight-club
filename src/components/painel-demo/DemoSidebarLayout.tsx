@@ -28,6 +28,7 @@ import { DashboardModule } from "./modules/DashboardModule";
 import { EventsModule } from "./modules/EventsModule";
 import { GraduationsModule } from "./modules/GraduationsModule";
 import { NoticesModule } from "./modules/NoticesModule";
+import { PopupBuilderModule } from "./modules/PopupBuilderModule";
 
 type DemoSidebarLayoutProps = {
   activeSection: DemoSectionId;
@@ -57,6 +58,8 @@ export function DemoSidebarLayout({
         return <DashboardModule state={state} />;
       case "avisos":
         return <NoticesModule state={state} onUpdateState={onUpdateState} />;
+      case "popup":
+        return <PopupBuilderModule state={state} onUpdateState={onUpdateState} />;
       case "eventos":
         return <EventsModule state={state} onUpdateState={onUpdateState} />;
       case "graduacoes":
