@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Eye, ImagePlus, Monitor, Smartphone, Trash2, X } from "lucide-react";
+import { ExternalLink, Eye, ImagePlus, Monitor, Smartphone, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 
 import {
@@ -167,6 +167,17 @@ export function PopupBuilderModule({ state, onUpdateState }: PopupBuilderModuleP
     toast.success("Demonstração salva localmente.");
   };
 
+  const handleOpenOnSite = () => {
+    const hasUnsavedChanges = JSON.stringify(draft) !== JSON.stringify(state.popup);
+    if (hasUnsavedChanges) {
+      toast.info("Salve a demonstração antes de visualizar no site.");
+      return;
+    }
+    const base = import.meta.env.BASE_URL || "/";
+    const normalizedBase = base.endsWith("/") ? base : `${base}/`;
+    window.open(`${normalizedBase}?demoPopup=1`, "_blank", "noopener,noreferrer");
+  };
+
   const renderPopupCard = (compact = false) => {
     const isBanner = draft.styleVariant === "banner";
     return (
@@ -235,6 +246,12 @@ export function PopupBuilderModule({ state, onUpdateState }: PopupBuilderModuleP
             <Eye className="mr-2 size-4" aria-hidden="true" />
             Visualizar prévia
           </Button>
+          {import.meta.env.DEV && (
+            <Button type="button" variant="outline" onClick={handleOpenOnSite}>
+              <ExternalLink className="mr-2 size-4" aria-hidden="true" />
+              Visualizar no site
+            </Button>
+          )}
         </div>
       </div>
 

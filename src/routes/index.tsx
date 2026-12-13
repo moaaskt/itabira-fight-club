@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { LandingPage } from "@/components/LandingPage";
+import { DemoLandingPopupOverlay } from "@/components/painel-demo/DemoLandingPopupOverlay";
 import { seo, siteConfig } from "@/content/site";
 
 const canonicalUrl = `${seo.siteUrl}/`;
@@ -23,8 +24,17 @@ const structuredData = {
   sameAs: [siteConfig.instagramUrl],
 };
 
+function LandingRouteComponent() {
+  return (
+    <>
+      <LandingPage />
+      {import.meta.env.DEV ? <DemoLandingPopupOverlay /> : null}
+    </>
+  );
+}
+
 export const Route = createFileRoute("/")({
-  component: LandingPage,
+  component: LandingRouteComponent,
   head: () => ({
     meta: [
       { title: seo.title },

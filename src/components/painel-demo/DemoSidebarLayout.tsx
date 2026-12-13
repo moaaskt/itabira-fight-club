@@ -121,8 +121,16 @@ export function DemoSidebarLayout({
                           isActive={isActive}
                           onClick={() => onSelectSection(sectionId)}
                           tooltip={meta.label}
+                          className="group/nav border-l-2 border-transparent transition-colors duration-200 hover:bg-sidebar-accent/70 hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-primary data-[active=true]:border-primary data-[active=true]:bg-sidebar-accent data-[active=true]:font-medium data-[active=true]:text-sidebar-foreground"
                         >
-                          <Icon className="size-4" aria-hidden="true" />
+                          <Icon
+                            className={`size-4 transition-colors duration-200 ${
+                              isActive
+                                ? "text-primary"
+                                : "text-muted-foreground group-hover/nav:text-foreground"
+                            }`}
+                            aria-hidden="true"
+                          />
                           <span>{meta.label}</span>
                         </SidebarMenuButton>
                       </SidebarMenuItem>
