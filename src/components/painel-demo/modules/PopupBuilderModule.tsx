@@ -224,24 +224,46 @@ export function PopupBuilderModule({ state, onUpdateState }: PopupBuilderModuleP
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div>
-          <h2 className="text-lg font-semibold tracking-tight text-foreground">Criador de popup</h2>
-          <p className="text-sm text-muted-foreground">
-            Configure um comunicado em destaque e simule a exibição sobre a landing page.
-          </p>
+      <div className="flex flex-col gap-3.5 md:flex-row md:items-center md:justify-between">
+        <div className="space-y-2">
+          <div>
+            <h2 className="text-lg font-semibold tracking-tight text-foreground">
+              Criador de popup
+            </h2>
+            <p className="text-sm text-muted-foreground">
+              Configure um comunicado em destaque e simule a exibição sobre a landing page.
+            </p>
+          </div>
+          <div className="pt-0.5 md:hidden">
+            <Badge variant={draft.enabled ? "default" : "secondary"}>
+              {draft.enabled ? "Ativo na demonstração" : "Inativo"}
+            </Badge>
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant={draft.enabled ? "default" : "secondary"}>
+        <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center md:w-auto">
+          <Badge
+            variant={draft.enabled ? "default" : "secondary"}
+            className="hidden md:inline-flex"
+          >
             {draft.enabled ? "Ativo na demonstração" : "Inativo"}
           </Badge>
-          <Button type="button" variant="outline" onClick={() => setPreviewModalOpen(true)}>
-            <Eye className="mr-2 size-4" aria-hidden="true" />
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => setPreviewModalOpen(true)}
+            className="min-h-10 w-full justify-center whitespace-nowrap sm:min-h-9 sm:w-auto"
+          >
+            <Eye className="mr-2 size-4 shrink-0" aria-hidden="true" />
             Visualizar prévia
           </Button>
           {import.meta.env.DEV && (
-            <Button type="button" variant="outline" onClick={handleOpenOnSite}>
-              <ExternalLink className="mr-2 size-4" aria-hidden="true" />
+            <Button
+              type="button"
+              variant="default"
+              onClick={handleOpenOnSite}
+              className="min-h-10 w-full justify-center whitespace-nowrap sm:min-h-9 sm:w-auto"
+            >
+              <ExternalLink className="mr-2 size-4 shrink-0" aria-hidden="true" />
               Visualizar no site
             </Button>
           )}
